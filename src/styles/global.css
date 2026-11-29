@@ -472,10 +472,11 @@ ol {
   background:
     linear-gradient(
       90deg,
-      rgba(6, 7, 8, 0.97) 0%,
-      rgba(6, 7, 8, 0.92) 34%,
-      rgba(6, 7, 8, 0.58) 56%,
-      rgba(6, 7, 8, 0.12) 78%
+      #060708 0%,
+      rgba(6, 7, 8, 0.96) 38%,
+      rgba(6, 7, 8, 0.72) 54%,
+      rgba(6, 7, 8, 0.18) 74%,
+      rgba(6, 7, 8, 0) 90%
     ),
     linear-gradient(180deg, rgba(6, 7, 8, 0.45) 0%, transparent 26%, transparent 58%, rgba(6, 7, 8, 0.94) 100%);
 }
@@ -1912,7 +1913,14 @@ ol {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(6, 7, 8, 0.94) 0%, rgba(6, 7, 8, 0.55) 45%, rgba(6, 7, 8, 0.12) 80%),
+    linear-gradient(
+      90deg,
+      #060708 0%,
+      rgba(6, 7, 8, 0.96) 38%,
+      rgba(6, 7, 8, 0.66) 56%,
+      rgba(6, 7, 8, 0.12) 82%,
+      rgba(6, 7, 8, 0) 94%
+    ),
     linear-gradient(180deg, rgba(6, 7, 8, 0.6), transparent 30%, transparent 60%, rgba(6, 7, 8, 0.95));
 }
 
