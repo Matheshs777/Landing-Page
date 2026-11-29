@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '../lib/gsap'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { ModelViewer } from './three/ModelViewer'
 import { CAR } from '../config/vehicles'
 
@@ -9,6 +10,7 @@ export function Hero() {
   const media = useRef(null)
   const content = useRef(null)
   const reduced = usePrefersReducedMotion()
+  const compact = useMediaQuery('(max-width: 820px)')
 
   useEffect(() => {
     if (reduced) return undefined
@@ -103,7 +105,7 @@ export function Hero() {
       <div className="hero__media" ref={media}>
         <ModelViewer
           id="vx01"
-          view="hero"
+          view={compact ? 'heroCompact' : 'hero'}
           poster={CAR.heroPoster}
           posterMobile={CAR.heroPosterMobile}
           autoRotate
