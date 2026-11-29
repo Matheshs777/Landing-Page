@@ -2854,6 +2854,10 @@ ol {
   height: 100%;
 }
 
+.stage .model-viewer__still-note {
+  display: none;
+}
+
 .stage__static-image {
   border: 1px solid var(--line-soft);
 }
