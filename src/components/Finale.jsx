@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '../lib/gsap'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { Reveal } from './ui/Reveal'
 import { LineReveal } from './ui/LineReveal'
 import { ModelViewer } from './three/ModelViewer'
@@ -10,6 +11,7 @@ export function Finale() {
   const media = useRef(null)
   const mark = useRef(null)
   const reduced = usePrefersReducedMotion()
+  const compact = useMediaQuery('(max-width: 820px)')
 
   useEffect(() => {
     if (reduced || !root.current) return undefined
@@ -55,7 +57,7 @@ export function Finale() {
       <div className="finale__media" ref={media}>
         <ModelViewer
           id="vx01"
-          view="finale"
+          view={compact ? 'finaleCompact' : 'finale'}
           className="finale__viewer"
           label="The VX-01 concept automobile seen from the rear three-quarter in a dark studio."
         />
