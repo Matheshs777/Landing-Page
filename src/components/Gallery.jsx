@@ -77,7 +77,8 @@ export function Gallery() {
                 src={item.src}
                 alt={item.alt}
                 width="1280"
-                height="800"
+                height="960"
+                sizes="(max-width: 720px) 100vw, 50vw"
                 loading="lazy"
                 decoding="async"
               />

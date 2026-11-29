@@ -840,7 +840,7 @@ ol {
 
 .stage {
   position: relative;
-  height: calc(var(--chapters) * 82vh + 100vh);
+  height: min(calc(var(--chapters) * 82vh + 100vh), 300vh);
   background: var(--ink);
 }
 
@@ -1773,13 +1773,13 @@ ol {
 }
 
 .gallery__item--wide {
-  grid-column: span 7;
-  aspect-ratio: 16 / 10;
+  grid-column: span 6;
+  aspect-ratio: 4 / 3;
 }
 
 .gallery__item--tall {
-  grid-column: span 5;
-  aspect-ratio: 16 / 10;
+  grid-column: span 6;
+  aspect-ratio: 4 / 3;
 }
 
 .gallery__item img {
@@ -2412,7 +2412,7 @@ ol {
   }
 
   .stage {
-    height: calc(var(--chapters) * 66vh + 100vh);
+    height: min(calc(var(--chapters) * 66vh + 100vh), 300vh);
   }
 
   .stage__hud {
