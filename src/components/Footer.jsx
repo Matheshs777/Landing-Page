@@ -70,6 +70,9 @@ export function Footer() {
         <p>
           © 2026 {BRAND.legal}. A fictional marque. Vehicles, specifications and
           availability are illustrative design studies, not a production programme.
+          Vehicle models are third-party assets (CC BY 4.0); liveries and sponsor
+          logos remain the property of their owners. See the{' '}
+          <Link to="/credits">Asset credits</Link>.
         </p>
         <Link className="footer__top-link" to="/#home">
           Back to top <span aria-hidden="true">↑</span>

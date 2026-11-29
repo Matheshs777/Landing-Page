@@ -5,14 +5,15 @@ export function Credits() {
     <LegalPage
       eyebrow="Legal"
       title="Asset Credits"
-      intro="The models, licences and imagery behind the NOVARIS concept studies."
+      intro="The models, licences and imagery behind the NOVARIS concept studies. NOVARIS is a fictional marque; the vehicle names VX-01 and R-01 are study labels, not designs claimed by this site."
       updated="26 November 2026"
     >
       <h2>Vehicle models</h2>
       <p>
         Both vehicles are third-party glTF assets, supplied for this study and served
         locally. They are rendered with their original materials; no livery, texture
-        or colour is overridden anywhere on the site.
+        or colour is overridden anywhere on the site. The models depict real-world
+        vehicles and are not original NOVARIS designs.
       </p>
 
       <table className="legal__table">
@@ -116,9 +117,10 @@ export function Credits() {
 
       <h2>Imagery</h2>
       <p>
-        Every vehicle view on the site is rendered live in the browser from these two
-        files. There is no third-party vehicle photography. The social-sharing image is
-        a placeholder render from the same studio.
+        Vehicle views on the site are rendered live in the browser from these two
+        files. The gallery uses still images captured from the same studio and the same
+        two models, not third-party vehicle photography. The social-sharing image is a
+        placeholder render from the same studio.
       </p>
 
       <h2>Typography and software</h2>

@@ -11,11 +11,11 @@ const browser = await puppeteer.launch({
 
 const shots = [
   { section: '#configurator', label: 'Side', zoom: 1, out: 'public/images/gallery/vx01-side.jpg' },
-  { section: '#configurator', label: 'Detail', zoom: -1, out: 'public/images/gallery/vx01-detail.jpg' },
-  { section: '#configurator', label: 'Rear', zoom: 0, out: 'public/images/gallery/vx01-rear.jpg' },
+  { section: '#configurator', label: 'Detail', zoom: -2, out: 'public/images/gallery/vx01-detail.jpg' },
+  { section: '#configurator', label: 'Rear', zoom: -1, out: 'public/images/gallery/vx01-rear.jpg' },
   { section: '#bike-configurator', label: 'Detail', zoom: 0, out: 'public/images/gallery/r01-detail.jpg' },
   { section: '#bike-configurator', label: 'Side', zoom: 1, out: 'public/images/gallery/r01-side.jpg' },
-  { section: '#bike-configurator', label: 'Front', zoom: 2, out: 'public/images/gallery/r01-front.jpg' },
+  { section: '#bike-configurator', label: 'Front', zoom: 1, out: 'public/images/gallery/r01-front.jpg' },
 ]
 
 for (const shot of shots) {

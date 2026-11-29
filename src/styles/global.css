@@ -670,10 +670,10 @@ ol {
 
 .brand-intro__caption {
   margin-top: 14px;
-  font-size: 11px;
+  font-size: 11.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted-2);
+  color: var(--muted);
 }
 
 .parallax {
@@ -1478,9 +1478,9 @@ ol {
 .config__note {
   max-width: 46ch;
   margin-top: 20px;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.7;
-  color: var(--muted-2);
+  color: var(--muted);
 }
 
 .config__actions {
@@ -1616,10 +1616,10 @@ ol {
 
 .config__caption {
   margin-top: 12px;
-  font-size: 11px;
+  font-size: 11.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted-2);
+  color: var(--muted);
 }
 
 /* ---------- specifications ---------- */
@@ -2004,9 +2004,9 @@ ol {
 .footer__note {
   max-width: 30ch;
   margin-top: 12px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
-  color: var(--muted-2);
+  color: var(--muted);
 }
 
 .footer__columns {
@@ -2049,10 +2049,10 @@ ol {
 
 .footer__legal p {
   max-width: 78ch;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
-  letter-spacing: 0.06em;
-  color: var(--muted-2);
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 
 .footer__top-link {
@@ -3154,9 +3154,9 @@ ol {
   margin-top: 42px;
   padding-top: 22px;
   border-top: 1px solid var(--line-soft);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.8;
-  color: var(--muted-2);
+  color: var(--muted);
 }
 
 .legal__back {
