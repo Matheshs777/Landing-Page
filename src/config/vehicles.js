@@ -19,12 +19,12 @@ export const CAR = {
   length: 4.601,
   baseYaw: Math.PI / 2,
   views: {
-    hero: { position: [7.6, 1.6, 6.6], target: [-3.2, 0.55, 0] },
+    hero: { position: [7.6, 1.6, 6.6], target: [-3.2, 1.15, 0] },
     heroCompact: { position: [8.6, 2.5, 9.2], target: [-0.9, 1.25, 0] },
     brand: { position: [4.2, 1.3, 3.9], target: [0.3, 0.5, 0.1] },
     performance: { position: [2.9, 0.8, 3.4], target: [1.3, 0.42, 0.6] },
     finale: { position: [-7.4, 2.0, 6.2], target: [-1.9, 0.6, 0] },
-    finaleCompact: { position: [-9.0, 3.0, 7.5], target: [-1.2, 1.05, 0] },
+    finaleCompact: { position: [-9.0, 3.0, 7.5], target: [-1.5, 1.55, 0] },
   },
   presets: [
     {
