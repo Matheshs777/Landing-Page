@@ -57,7 +57,8 @@ export function BrandIntro() {
               label="Close studio view of the VX-01 rear deck and bodywork."
             />
             <p className="brand-intro__caption">
-              VX-01, rear deck. Original livery, lit in the NOVARIS studio.
+              VX-01, rear deck. Third-party model, unmodified livery, lit in the
+              NOVARIS studio.
             </p>
           </Reveal>
 

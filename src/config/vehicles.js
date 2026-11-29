@@ -56,16 +56,16 @@ export const CAR = {
   intro: {
     eyebrow: 'Automobile / 01',
     title: 'The first NOVARIS.',
-    text: 'A race-derived GT drawn as one continuous gesture. It is the clearest statement of what the marque believes: performance should feel inevitable, not aggressive.',
+    text: 'A race-derived GT, presented as the VX-01 study using a third-party 3D model. Its proportions are the clearest statement of what the marque believes: performance should feel inevitable, not aggressive. The model, livery and sponsor marks are credited on the Asset credits page.',
   },
   chapters: [
     {
       id: 'exterior',
       label: 'Exterior',
       index: '01',
-      title: 'One continuous gesture.',
+      title: 'One considered form.',
       text: 'A low nose, a cab-forward canopy and a fixed rear wing resolve into a surface that looks fast at rest. There is no decoration that does not serve the form.',
-      note: 'Hand-finished body / exposed carbon lower',
+      note: 'Third-party model / unmodified livery',
       camera: { position: [4.9, 1.6, 4.8], target: [0, 0.55, 0] },
     },
     {
