@@ -52,8 +52,8 @@ export function Configurator({
           <Reveal className="config__selection" delay={0.08}>
             <span className="config__chip config__chip--original" aria-hidden="true" />
             <div>
-              <p className="config__paint">Original finish</p>
-              <p className="config__finish">Unmodified model materials</p>
+              <p className="config__paint">As supplied</p>
+              <p className="config__finish">Unmodified third-party materials</p>
             </div>
           </Reveal>
 
@@ -88,7 +88,7 @@ export function Configurator({
               controls={controls}
               interactive
               className="viewer__model"
-              label={`${vehicle.fullName}, ${active.label.toLowerCase()} view, original finish.`}
+              label={`${vehicle.fullName}, ${active.label.toLowerCase()} view, unmodified third-party model.`}
             />
             <div className="viewer__chrome">
               <span className="viewer__badge">{active.label}</span>
@@ -114,8 +114,8 @@ export function Configurator({
             </div>
           </div>
           <p className="config__caption">
-            {vehicle.fullName} — original finish, studio lighting. Drag to turn the
-            model; scroll drives the stage above.
+            {vehicle.fullName} — third-party model, unmodified materials and livery.
+            Drag to turn the model; scroll drives the stage above.
           </p>
         </Reveal>
       </div>

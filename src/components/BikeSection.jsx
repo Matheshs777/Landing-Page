@@ -37,9 +37,9 @@ export function BikeSection() {
         vehicle={BIKE}
         viewId={viewId}
         onSelect={setViewId}
-        title="Original finish. Five views."
-        lead="The R-01 is shown exactly as the model was authored. The fairing, rims, engine castings and hardware render from the file's own materials."
-        note="No material is overridden anywhere on this site. Paint, chrome, rubber and glass come straight from the GLB."
+        title="As supplied. Five views."
+        lead="The R-01 is shown with the third-party model's own materials, unmodified. The fairing, rims, engine castings and hardware render from the file's own textures."
+        note="No material is overridden anywhere on this site. Manufacturer and sponsor marks on the model remain the property of their owners."
       />
     </section>
   )

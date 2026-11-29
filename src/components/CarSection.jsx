@@ -37,9 +37,9 @@ export function CarSection() {
         vehicle={CAR}
         viewId={viewId}
         onSelect={setViewId}
-        title="Original finish. Five views."
-        lead="The VX-01 is shown exactly as the model was authored — livery, materials and surface detail included. Choose a camera, not a colour."
-        note="No material is overridden anywhere on this site. Glass, carbon, rubber, lamps and interior trim render from the GLB's own textures."
+        title="As supplied. Five views."
+        lead="The VX-01 is shown with the third-party model's own materials and livery, unmodified. Choose a camera, not a colour. Sponsor marks belong to their owners."
+        note="No material is overridden anywhere on this site. The livery, logos and surface detail are part of the supplied model and remain the property of their respective owners."
       />
     </section>
   )
