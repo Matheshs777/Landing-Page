@@ -121,7 +121,7 @@ export function Hero() {
           posterMobile={CAR.heroPosterMobile}
           posterPriority="high"
           autoRotate
-          liveOnCompact={false}
+          liveOnCompact
           className="hero__viewer"
           label={
             compact
