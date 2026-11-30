@@ -43,6 +43,8 @@ export function ModelViewer({
   label,
   poster,
   posterMobile,
+  posterPriority,
+  liveOnCompact = true,
   onReady,
 }) {
   const frameRef = useRef(null)
@@ -70,6 +72,10 @@ export function ModelViewer({
   const shouldRotate = autoRotate && !reduced && !compact
   const shouldFloat = (interactive || shouldRotate || scroll) && !reduced
   const live = visible && (shouldFloat || scroll)
+  // The compact hero is a still studio frame by design: auto-rotation and
+  // float are already disabled there, so mounting WebGL would download a
+  // multi-megabyte model to draw one frame identical to the poster.
+  const liveAllowed = !compact || liveOnCompact
   const posterSrc = poster ?? vehicle.poster
   const mobilePosterSrc = posterMobile ?? posterSrc
 
@@ -83,6 +89,7 @@ export function ModelViewer({
           alt=""
           aria-hidden="true"
           decoding="async"
+          fetchPriority={posterPriority}
           draggable="false"
           onError={() => setPosterFailed(true)}
         />
@@ -165,7 +172,7 @@ export function ModelViewer({
           label={label ?? `${vehicle.fullName} 3D studio`}
           onRetry={retry}
         />
-      ) : inView && armed ? (
+      ) : inView && armed && liveAllowed ? (
         <ViewerBoundary
           key={`${id}-${attempt}`}
           fallback={
@@ -200,7 +207,7 @@ export function ModelViewer({
         </ViewerBoundary>
       ) : null}
 
-      {inView && armed && !loaded && !failure ? (
+      {inView && armed && liveAllowed && !loaded && !failure ? (
         <div className="model-viewer__loader" role="status" aria-live="polite">
           <span className="model-viewer__loader-label">Preparing the studio</span>
           <span className="model-viewer__loader-track" aria-hidden="true">

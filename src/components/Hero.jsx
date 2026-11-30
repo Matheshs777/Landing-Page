@@ -108,9 +108,15 @@ export function Hero() {
           view={compact ? 'heroCompact' : 'hero'}
           poster={CAR.heroPoster}
           posterMobile={CAR.heroPosterMobile}
+          posterPriority="high"
           autoRotate
+          liveOnCompact={false}
           className="hero__viewer"
-          label="The NOVARIS VX-01 concept automobile, turning slowly in a dark studio."
+          label={
+            compact
+              ? 'The NOVARIS VX-01 concept automobile in a dark studio.'
+              : 'The NOVARIS VX-01 concept automobile, turning slowly in a dark studio.'
+          }
         />
       </div>
       <div className="hero__scrim" aria-hidden="true" />

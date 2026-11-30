@@ -11,13 +11,15 @@ export function Studio({ quality = 'high', live = true }) {
   const low = quality === 'low'
   const alphaMap = useMemo(createRadialAlpha, [])
   const edgeFade = useMemo(createEdgeFade, [])
+  const shadowBlob = useMemo(createShadowBlob, [])
 
   useEffect(
     () => () => {
       alphaMap.dispose()
       edgeFade.dispose()
+      shadowBlob.dispose()
     },
-    [alphaMap, edgeFade],
+    [alphaMap, edgeFade, shadowBlob],
   )
 
   return (
@@ -120,16 +122,35 @@ export function Studio({ quality = 'high', live = true }) {
         />
       </mesh>
 
-      <ContactShadows
-        position={[0, 0.012, 0]}
-        opacity={0.88}
-        scale={14}
-        blur={2.6}
-        far={4.8}
-        resolution={low ? 128 : 256}
-        frames={live ? Infinity : 1}
-        color="#000000"
-      />
+      {low ? (
+        // Mobile: no shadow map, no extra render pass. A single soft blob
+        // reads as a contact shadow at phone scale for a fraction of the cost.
+        <mesh
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[0, 0.012, 0]}
+          scale={[1.35, 1, 0.82]}
+        >
+          <circleGeometry args={[3.8, 48]} />
+          <meshBasicMaterial
+            color="#000000"
+            transparent
+            opacity={0.82}
+            alphaMap={shadowBlob}
+            depthWrite={false}
+          />
+        </mesh>
+      ) : (
+        <ContactShadows
+          position={[0, 0.012, 0]}
+          opacity={0.88}
+          scale={14}
+          blur={2.6}
+          far={4.8}
+          resolution={256}
+          frames={live ? Infinity : 1}
+          color="#000000"
+        />
+      )}
 
       {/* turntable reference ring */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
@@ -157,6 +178,31 @@ function createRadialAlpha() {
   )
   gradient.addColorStop(0, '#FFFFFF')
   gradient.addColorStop(0.55, '#C8C8C8')
+  gradient.addColorStop(1, '#000000')
+  ctx.fillStyle = gradient
+  ctx.fillRect(0, 0, size, size)
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.NoColorSpace
+  return texture
+}
+
+/** Soft oval under the vehicle: the mobile stand-in for a shadow map. */
+function createShadowBlob() {
+  const size = 256
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const ctx = canvas.getContext('2d')
+  const gradient = ctx.createRadialGradient(
+    size / 2,
+    size / 2,
+    0,
+    size / 2,
+    size / 2,
+    size * 0.5,
+  )
+  gradient.addColorStop(0, '#FFFFFF')
+  gradient.addColorStop(0.45, '#B4B4B4')
   gradient.addColorStop(1, '#000000')
   ctx.fillStyle = gradient
   ctx.fillRect(0, 0, size, size)
