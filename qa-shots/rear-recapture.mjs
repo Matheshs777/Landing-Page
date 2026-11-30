@@ -22,7 +22,7 @@ await page.waitForFunction(() => { const el=document.querySelector('#configurato
 await new Promise(r => setTimeout(r, 1800))
 await page.evaluate(() => { [...document.querySelectorAll('#configurator .view-chip')].find(b=>b.textContent.trim().toLowerCase().includes('rear'))?.click() })
 await new Promise(r => setTimeout(r, 3500))
-for (let i=0;i<2;i++) { await page.evaluate(()=>document.querySelector('#configurator .viewer__zoom button[aria-label="Zoom out"]')?.click()); await new Promise(r=>setTimeout(r,900)) }
+for (let i=0;i<3;i++) { await page.evaluate(()=>document.querySelector('#configurator .viewer__zoom button[aria-label="Zoom out"]')?.click()); await new Promise(r=>setTimeout(r,900)) }
 await new Promise(r => setTimeout(r, 1500))
 const rect = await page.evaluate(() => { const r=document.querySelector('#configurator .viewer__model').getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height} })
 const tmp='qa-shots/tmp-rear.png'; await page.screenshot({path:tmp})
@@ -30,3 +30,4 @@ const meta=await sharp(tmp).metadata(); const sx=meta.width/1440
 await sharp(tmp).extract({left:Math.round(rect.x*sx),top:Math.round(rect.y*sx),width:Math.round(rect.width*sx),height:Math.round(rect.height*sx)}).resize(1280,960,{fit:'cover'}).jpeg({quality:90}).toFile('public/images/gallery/vx01-rear.jpg')
 console.log('saved', fs.statSync('public/images/gallery/vx01-rear.jpg').size, rect)
 await browser.close()
+
