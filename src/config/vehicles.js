@@ -22,7 +22,7 @@ export const CAR = {
     hero: { position: [7.6, 1.6, 6.6], target: [-3.6, 1.3, 0] },
     heroCompact: { position: [8.6, 2.5, 9.2], target: [-0.9, 1.55, 0] },
     brand: { position: [4.2, 1.3, 3.9], target: [0.3, 0.5, 0.1] },
-    performance: { position: [2.9, 0.8, 3.4], target: [1.3, 0.42, 0.6] },
+    performance: { position: [3.6, 1.15, 5.2], target: [0.2, 0.5, 0.1] },
     finale: { position: [-7.4, 2.0, 6.2], target: [-1.9, 0.6, 0] },
     finaleCompact: { position: [-9.0, 3.0, 7.5], target: [-1.5, 1.55, 0] },
   },
@@ -151,7 +151,7 @@ export const BIKE = {
   baseYaw: 0,
   views: {
     hero: { position: [2.4, 1.2, 2.6], target: [0, 0.56, 0] },
-    philosophy: { position: [3.1, 1.35, 3.0], target: [0, 0.54, 0] },
+    philosophy: { position: [2.7, 1.2, 2.6], target: [0, 0.53, 0] },
     engineering: { position: [2.0, 0.78, 1.4], target: [0, 0.48, 0] },
     finale: { position: [-2.4, 1.2, -2.4], target: [0, 0.55, -0.4] },
   },

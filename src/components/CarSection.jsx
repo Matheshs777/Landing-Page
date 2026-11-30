@@ -26,7 +26,7 @@ export function CarSection() {
         text="A naturally aspirated flat-six, a six-speed sequential gearbox and a chassis tuned around a single idea: the car should feel smaller the faster it goes. Everything below is a concept target, stated without theatre."
         viewerId="vx01"
         view="performance"
-        mediaLabel="The VX-01 front wheel, brake and lower bodywork in the studio."
+        mediaLabel="The VX-01 in a front three-quarter studio view, with the wheel, brake and lower bodywork."
         stats={CAR.stats}
         footnote="VX-01 concept targets. Not measured production figures."
       />

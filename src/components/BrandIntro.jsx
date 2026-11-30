@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Reveal } from './ui/Reveal'
 import { LineReveal } from './ui/LineReveal'
 import { ModelViewer } from './three/ModelViewer'
@@ -54,11 +55,15 @@ export function BrandIntro() {
               id="vx01"
               view="brand"
               className="brand-intro__viewer"
-              label="Close studio view of the VX-01 rear deck and bodywork."
+              label="Front three-quarter studio view of the VX-01 nose and bodywork."
             />
             <p className="brand-intro__caption">
-              VX-01, rear deck. Third-party model, unmodified livery, lit in the
-              NOVARIS studio.
+              VX-01, front three-quarter. Third-party model, unmodified livery, lit
+              in the NOVARIS studio.
+            </p>
+            <p className="brand-intro__disclaimer">
+              Fictional design exercise. Models by third parties — see{' '}
+              <Link to="/credits">Asset credits</Link>.
             </p>
           </Reveal>
 
