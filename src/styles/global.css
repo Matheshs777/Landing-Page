@@ -2318,7 +2318,7 @@ ol {
   }
 
   .stage {
-    height: calc(var(--chapters) * 70vh + 100vh);
+    height: min(calc(var(--chapters) * 70vh + 100vh), 300vh);
   }
 
   .stage__static-inner {
