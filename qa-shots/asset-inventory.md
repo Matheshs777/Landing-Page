@@ -61,9 +61,9 @@
 
 | File | Raw | Gzip |
 |---|---:|---:|
-| index-C4CCeOMO.js | 605.4 KB | 199.0 KB |
 | index-Cd4GHCa2.css | 44.9 KB | 9.3 KB |
-| ViewerCanvas-CsFuB3FY.js | 1049.1 KB | 282.0 KB |
+| index-DzhXfMsC.js | 605.4 KB | 199.0 KB |
+| ViewerCanvas-BoP2SS6F.js | 1049.1 KB | 282.0 KB |
 | fonts/bodoni-moda-latin-400.woff2 | 45.2 KB | — |
 | fonts/bodoni-moda-latin-italic-400.woff2 | 28.9 KB | — |
 | fonts/inter-tight-latin.woff2 | 43.8 KB | — |
