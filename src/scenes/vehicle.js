@@ -5,7 +5,9 @@ import * as THREE from 'three'
 import { VEHICLES } from '../config/vehicles'
 
 /**
- * One authoritative GLB per vehicle, loaded once and cloned per viewer.
+ * One authored GLB per vehicle, plus a lower-detail compact LOD derived from
+ * the same source. The compact file keeps the authored materials and UVs; it
+ * only carries fewer triangles and smaller textures.
  *
  * Nothing here touches materials. The only transform applied is a uniform
  * scale to the real-world length declared in config (the automobile file is
@@ -13,11 +15,14 @@ import { VEHICLES } from '../config/vehicles'
  * point on the studio floor. Geometry, UVs, textures and material values are
  * exactly as authored in the GLB.
  */
-export function useVehicleModel(id) {
+export function useVehicleModel(id, compact = false) {
   const key = id === 'vx01' ? 'car' : id === 'r01' ? 'bike' : id
   const vehicle = VEHICLES[key] ?? VEHICLES.car
-  useGLTF.preload(vehicle.modelUrl, '/draco/')
-  const { scene } = useGLTF(vehicle.modelUrl, '/draco/')
+  const modelUrl =
+    (compact && vehicle.modelCompactUrl) || vehicle.modelUrl
+
+  useGLTF.preload(modelUrl, '/draco/')
+  const { scene } = useGLTF(modelUrl, '/draco/')
 
   return useMemo(() => {
     const root = SkeletonUtils.clone(scene)
@@ -49,5 +54,3 @@ export function useVehicleModel(id) {
     }
   }, [scene, vehicle])
 }
-
-useGLTF.preload(VEHICLES.car.modelUrl, '/draco/')

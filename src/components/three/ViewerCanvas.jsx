@@ -1,4 +1,11 @@
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import {
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Studio } from '../../scenes/Studio'
@@ -22,6 +29,18 @@ export default function ViewerCanvas({
   onReady,
   onError,
 }) {
+  const [hidden, setHidden] = useState(false)
+
+  // Browsers throttle background tabs, but some in-app browsers and embedded
+  // webviews keep firing rAF. Stop the loop explicitly so a hidden tab costs
+  // no GPU time.
+  useEffect(() => {
+    const sync = () => setHidden(document.visibilityState === 'hidden')
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    return () => document.removeEventListener('visibilitychange', sync)
+  }, [])
+
   return (
     <Canvas
       dpr={[1, compact ? 1.5 : 1.8]}
@@ -33,7 +52,7 @@ export default function ViewerCanvas({
         preserveDrawingBuffer: false,
       }}
       camera={{ fov: 32, near: 0.08, far: 90, position: camera.position }}
-      frameloop={live ? 'always' : 'demand'}
+      frameloop={live && !hidden ? 'always' : 'demand'}
       resize={{ scroll: false, debounce: { scroll: 40, resize: 80 } }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping
@@ -43,7 +62,12 @@ export default function ViewerCanvas({
       <ContextGuard onError={onError} />
       <Suspense fallback={null}>
         <Studio quality={quality} live={float} />
-        <Vehicle id={id} controls={controls} autoRotate={autoRotate} />
+        <Vehicle
+          id={id}
+          compact={compact}
+          controls={controls}
+          autoRotate={autoRotate}
+        />
         <CameraRig
           camera={camera}
           chapters={chapters}
@@ -89,8 +113,8 @@ function ContextGuard({ onError }) {
   return null
 }
 
-function Vehicle({ id, controls, autoRotate }) {
-  const { root, vehicle, offset } = useVehicleModel(id)
+function Vehicle({ id, compact, controls, autoRotate }) {
+  const { root, vehicle, offset } = useVehicleModel(id, compact)
   const group = useRef()
 
   useFrame((_, delta) => {
