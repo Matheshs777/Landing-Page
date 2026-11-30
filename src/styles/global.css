@@ -2338,6 +2338,10 @@ ol {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .stat:nth-child(odd) {
+    padding-left: 0;
+  }
+
   .stat:nth-child(2) {
     border-right: 0;
   }
@@ -2545,6 +2549,10 @@ ol {
   .stat {
     border-right: 0;
     padding: 20px 0 0;
+  }
+
+  .stat + .stat {
+    padding-left: 0;
   }
 
   .stat:nth-child(2) {
