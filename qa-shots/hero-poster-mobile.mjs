@@ -14,5 +14,6 @@ const rect=await page.evaluate(()=>{const el=document.querySelector('.hero__view
 const buf=await page.screenshot({optimizeForSpeed:true})
 const meta=await sharp(buf).metadata(); const sx=meta.width/390
 await sharp(buf).extract({left:Math.round(rect.x*sx),top:Math.round(rect.y*sx),width:Math.round(rect.width*sx),height:Math.round(rect.height*sx)}).resize(780,1688,{fit:'cover'}).jpeg({quality:88,mozjpeg:true}).toFile('public/images/hero-poster-mobile.jpg')
-console.log('saved', rect, require('fs').statSync('public/images/hero-poster-mobile.jpg').size, errors.length?errors:'no errors')
+console.log('saved', rect, 'saved', errors.length?errors:'no errors')
 await browser.close()
+
