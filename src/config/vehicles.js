@@ -56,7 +56,7 @@ export const CAR = {
   intro: {
     eyebrow: 'Automobile / 01',
     title: 'The first NOVARIS.',
-    text: 'A race-derived GT, presented as the VX-01 study using a third-party 3D model. Its proportions are the clearest statement of what the marque believes: performance should feel inevitable, not aggressive. The model, livery and sponsor marks are credited on the Asset credits page.',
+    text: 'A race-derived GT, presented as the VX-01 study using a third-party 3D model. The low, wide stance and aero hardware are described here as they appear in the supplied file, not as an original NOVARIS design. The model, livery and sponsor marks are credited on the Asset credits page.',
   },
   chapters: [
     {
@@ -64,7 +64,7 @@ export const CAR = {
       label: 'Exterior',
       index: '01',
       title: 'One considered form.',
-      text: 'A low nose, a cab-forward canopy and a fixed rear wing resolve into a surface that looks fast at rest. There is no decoration that does not serve the form.',
+      text: 'In the supplied model, a low nose, a cab-forward canopy and a fixed rear wing define a silhouette that looks fast at rest. The bodywork and aero parts are shown as authored, with the livery left unmodified.',
       note: 'Third-party model / unmodified livery',
       camera: { position: [4.9, 1.6, 4.8], target: [0, 0.55, 0] },
     },
