@@ -89,6 +89,7 @@ export function ModelViewer({
           alt=""
           aria-hidden="true"
           decoding="async"
+          loading={posterPriority === 'high' ? 'eager' : 'lazy'}
           fetchPriority={posterPriority}
           draggable="false"
           onError={() => setPosterFailed(true)}
