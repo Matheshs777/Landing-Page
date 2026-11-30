@@ -1285,6 +1285,10 @@ ol {
   border-right: 1px solid var(--line-soft);
 }
 
+.stat + .stat {
+  padding-left: 26px;
+}
+
 .stat:last-child {
   border-right: 0;
 }
@@ -1845,7 +1849,7 @@ ol {
 }
 
 .philosophy__media .parallax {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
 }
 
 .philosophy__copy {
@@ -2827,7 +2831,7 @@ ol {
 }
 
 .philosophy__viewer {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   border: 1px solid var(--line-soft);
 }
 

@@ -6,7 +6,6 @@ import { BrandMark } from './ui/BrandMark'
 const EXPLORE = [
   { label: 'Automobile', to: '/#automobile' },
   { label: 'Superbike', to: '/#superbike' },
-  { label: 'Configurator', to: '/#configurator' },
   { label: 'Engineering', to: '/#engineering' },
 ]
 

@@ -10,7 +10,6 @@ export const BRAND = {
     { id: 'home', label: 'Home', href: '#home' },
     { id: 'automobile', label: 'Automobile', href: '#automobile' },
     { id: 'superbike', label: 'Superbike', href: '#superbike' },
-    { id: 'configurator', label: 'Configurator', href: '#configurator' },
     { id: 'engineering', label: 'Engineering', href: '#engineering' },
     { id: 'brand', label: 'Brand', href: '#brand' },
   ],
