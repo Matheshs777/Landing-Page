@@ -16,7 +16,11 @@ export function useDragControls(controls, sensitivity = 0.006) {
       x: event.clientX,
       yaw: controls.current?.yaw ?? 0,
     }
-    event.currentTarget.setPointerCapture?.(event.pointerId)
+    try {
+      event.currentTarget.setPointerCapture?.(event.pointerId)
+    } catch {
+      /* synthetic or already-released pointers cannot be captured */
+    }
     setDragging(true)
   }
 
