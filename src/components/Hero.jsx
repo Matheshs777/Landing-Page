@@ -16,17 +16,24 @@ export function Hero() {
     if (reduced) return undefined
 
     const context = gsap.context(() => {
+      // Phones get a shorter entrance: the headline is the LCP element, so a
+      // long masked reveal directly delays the largest paint.
+      const lineDuration = compact ? 0.55 : 1.25
       const timeline = gsap.timeline({
         defaults: { ease: 'power3.out' },
-        delay: 0.15,
+        delay: compact ? 0 : 0.15,
       })
 
       timeline
-        .from('[data-hero="eyebrow"]', { autoAlpha: 0, y: 14, duration: 0.8 })
+        .from('[data-hero="eyebrow"]', { autoAlpha: 0, y: 14, duration: compact ? 0.45 : 0.8 })
         .from(
           '[data-hero="line"]',
-          { yPercent: 112, duration: 1.25, stagger: 0.09 },
-          '-=0.45',
+          {
+            yPercent: 112,
+            duration: lineDuration,
+            stagger: compact ? 0.05 : 0.09,
+          },
+          compact ? '-=0.25' : '-=0.45',
         )
         .from(
           '[data-hero="support"]',
@@ -48,7 +55,11 @@ export function Hero() {
           { scaleY: 0, duration: 1.4, transformOrigin: 'top' },
           '-=0.9',
         )
-        .from(media.current, { scale: 1.06, autoAlpha: 0, duration: 1.6 }, 0)
+        .from(
+          media.current,
+          { scale: 1.06, autoAlpha: 0, duration: compact ? 0.55 : 1.1 },
+          0,
+        )
 
       gsap.to(content.current, {
         yPercent: -7,
@@ -87,7 +98,7 @@ export function Hero() {
     }, root)
 
     return () => context.revert()
-  }, [reduced])
+  }, [compact, reduced])
 
   const onPointerMove = (event) => {
     if (reduced || !root.current || event.pointerType !== 'mouse') return
