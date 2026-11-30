@@ -19,10 +19,11 @@ export function Credits() {
       <table className="legal__table">
         <thead>
           <tr>
-            <th scope="col">Asset</th>
-            <th scope="col">Creator</th>
+            <th scope="col">Title</th>
+            <th scope="col">Author</th>
             <th scope="col">Licence</th>
-            <th scope="col">Source</th>
+            <th scope="col">Source URL</th>
+            <th scope="col">Changes made</th>
           </tr>
         </thead>
         <tbody>
@@ -30,7 +31,7 @@ export function Credits() {
             <td>
               <strong>2024 Porsche 992 GT3 R</strong>
               <br />
-              VX-01 study
+              Used for the VX-01 study
             </td>
             <td>Dave Love (Tyler_Dave)</td>
             <td>
@@ -39,24 +40,29 @@ export function Credits() {
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                CC BY 4.0
+                Creative Commons Attribution 4.0 International (CC BY 4.0)
               </a>
             </td>
-            <td>
+            <td className="legal__url">
               <a
                 href="https://sketchfab.com/3d-models/2024-porsche-992-gt3-r-b76c9b2ae2d548c3869426eac4ab8a19"
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                Sketchfab
+                https://sketchfab.com/3d-models/2024-porsche-992-gt3-r-b76c9b2ae2d548c3869426eac4ab8a19
               </a>
+            </td>
+            <td>
+              Geometry compressed with Draco; textures converted to WebP and capped
+              at 4096 px; model scaled uniformly at runtime to 4,601 mm. No geometry,
+              material, texture or livery was otherwise altered.
             </td>
           </tr>
           <tr>
             <td>
               <strong>Sports Bike</strong>
               <br />
-              R-01 study
+              Used for the R-01 study
             </td>
             <td>Futurealiti</td>
             <td>
@@ -65,21 +71,32 @@ export function Credits() {
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                CC BY 4.0
+                Creative Commons Attribution 4.0 International (CC BY 4.0)
               </a>
             </td>
-            <td>
+            <td className="legal__url">
               <a
                 href="https://sketchfab.com/3d-models/sports-bike-a80259b859c842d5824c25c61e0fc421"
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                Sketchfab
+                https://sketchfab.com/3d-models/sports-bike-a80259b859c842d5824c25c61e0fc421
               </a>
+            </td>
+            <td>
+              Geometry compressed with Draco; textures converted to WebP and capped
+              at 4096 px; model scaled uniformly at runtime to 2,075 mm. No geometry,
+              material, texture or livery was otherwise altered.
             </td>
           </tr>
         </tbody>
       </table>
+
+      <p className="legal__callout">
+        Sponsor logos and manufacturer marks visible on the models belong to their
+        respective owners. This site is not affiliated with, endorsed by, or sponsored
+        by any of those companies.
+      </p>
 
       <h2>Attribution</h2>
       <p>

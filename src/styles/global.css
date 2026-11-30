@@ -3167,6 +3167,22 @@ ol {
   color: var(--silver);
 }
 
+.legal__url {
+  max-width: 240px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.legal__callout {
+  margin: 18px 0 8px;
+  padding: 14px 18px;
+  border-left: 2px solid var(--champagne);
+  background: rgba(198, 169, 126, 0.05);
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
 .legal__note {
   margin-top: 42px;
   padding-top: 22px;
