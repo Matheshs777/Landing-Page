@@ -38,32 +38,40 @@ Models installed: **26 November 2026**.
 
 ## Processing
 
-Both files were compressed for delivery with `@gltf-transform/cli` 4.5.1:
+Both files were optimised for delivery with `@gltf-transform/cli` 4.5.1:
 
 ```
 gltf-transform optimize <input> <output> \
   --compress draco \
   --texture-compress webp \
-  --texture-size 4096 \
-  --simplify false \
+  --texture-size 2048 \
+  --simplify true \
+  --simplify-ratio 0.5 \
+  --simplify-error 0.001 \
   --palette false \
-  --prune-solid-textures false
+  --prune-solid-textures false \
+  --join false \
+  --instance false
 ```
 
-- Geometry: Draco compression, decoded locally from `public/draco/`.
-- Textures: re-encoded to WebP, capped at 4096 px. No material factors, colours
+- Geometry: simplified to 50% of the source triangle count, then Draco-compressed
+  and decoded locally from `public/draco/`.
+- Textures: re-encoded to WebP, capped at 2048 px. No material factors, colours
   or texture assignments were changed.
-- Simplification disabled and palette merging disabled, so silhouettes and
-  individual materials survive exactly.
-- Final served sizes: car 3.27 MB; bike 2.96 MB.
+- Palette merging, mesh joining and GPU instancing are disabled so the authored
+  material split and silhouettes survive.
+- A compact LOD (`*-1024.glb`) is generated with a 40% triangle budget and a
+  1024 px texture cap, and is used only below the 820 px breakpoint.
+- Final served sizes: car 2.33 MB full / 2.02 MB compact; bike 2.05 MB full /
+  1.32 MB compact.
 
 ## What the site does at runtime
 
-- Loads one GLB per vehicle through `useGLTF`, cached and cloned per viewer.
+- Loads one GLB per vehicle through `useGLTF`, cached and cloned per viewer;
+  compact viewports select the `*-1024.glb` LOD instead.
 - Centres each model on X/Z, drops its lowest point to the studio floor and
   scales it uniformly to its declared real-world length.
-- Raises `envMapIntensity` so the studio environment reads correctly. Colour,
-  maps and surface values are untouched.
+- Colour, maps and surface values are untouched.
 - No paint picker, no material overrides, no CSS filters on the canvas.
 
 ## Trademarks and livery — action required before launch

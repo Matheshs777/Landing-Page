@@ -53,9 +53,10 @@ export function Credits() {
               </a>
             </td>
             <td>
-              Geometry compressed with Draco; textures converted to WebP and capped
-              at 4096 px; model scaled uniformly at runtime to 4,601 mm. No geometry,
-              material, texture or livery was otherwise altered.
+              Geometry simplified to 50% of its source triangles, then Draco-compressed;
+              textures converted to WebP and capped at 2048 px. A 1024 px, 40% LOD is
+              served on compact screens. Scaled uniformly at runtime to 4,601 mm.
+              Material factors, colour and texture assignments are unchanged.
             </td>
           </tr>
           <tr>
@@ -84,9 +85,10 @@ export function Credits() {
               </a>
             </td>
             <td>
-              Geometry compressed with Draco; textures converted to WebP and capped
-              at 4096 px; model scaled uniformly at runtime to 2,075 mm. No geometry,
-              material, texture or livery was otherwise altered.
+              Geometry simplified to 50% of its source triangles, then Draco-compressed;
+              textures converted to WebP and capped at 2048 px. A 1024 px, 40% LOD is
+              served on compact screens. Scaled uniformly at runtime to 2,075 mm.
+              Material factors, colour and texture assignments are unchanged.
             </td>
           </tr>
         </tbody>
@@ -102,7 +104,8 @@ export function Credits() {
       <p>
         CC BY 4.0 requires credit to the creator, a link to the licence, and an
         indication of any changes. This page provides the credit and links. The models
-        were compressed for delivery (Draco geometry, WebP textures) and uniformly
+        were simplified and compressed for delivery (50% triangle LOD, Draco geometry,
+        WebP textures capped at 2048 px, plus a 1024 px compact LOD) and uniformly
         scaled at runtime to their stated real-world length; no surface or material
         was altered.
       </p>
