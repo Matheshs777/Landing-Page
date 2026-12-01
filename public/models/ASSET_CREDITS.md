@@ -102,9 +102,9 @@ commercial launch, choose one:
    colour and geometry (a texture-only change that keeps the material setup).
 3. **Remove the logo decals**, keeping the base paint, subject to the licence.
 
-The livery and materials are presented as supplied; geometry and texture resolution
-are optimised for the web. The trademark issue is documented rather than silently
-edited.
+The decals are intentionally left intact. The livery and materials are presented
+as supplied; geometry and texture resolution are optimised for the web. The
+trademark issue is documented rather than silently edited.
 
 ## Imagery
 

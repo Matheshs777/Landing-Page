@@ -120,13 +120,17 @@ export function Credits() {
       <p>
         The CC BY 4.0 licence covers the model author's copyright. It does not grant
         rights to the real-world trademarks visible in the livery. The VX-01 model
-        carries Porsche, Manthey, DHL, Goodyear, Pirelli and E-TECH marks; the R-01
-        model carries manufacturer and sponsor marks of its own.
+        carries Porsche, Manthey, DHL, Goodyear, Pirelli and E-TECH marks, plus the
+        racing number 91. The R-01 model carries DUCATI, DUCATI PERFORMANCE, DUCATI
+        RACING, DUCATI MOTORS, SUPersport S, the Ducati shield, Brembo, Öhlins,
+        Pirelli and ECE E3/E5/E10 marks; its dashboard displays RACING, SPORT, URBAN,
+        TOURING and ABS.
       </p>
       <p>
-        NOVARIS is fictional and is not associated with any of those companies. This
-        build is a non-commercial design study. Before any public or commercial launch,
-        one of the following is required:
+        NOVARIS is fictional and is not associated with Porsche, Ducati, or any other
+        manufacturer or sponsor named above. This build is a non-commercial design
+        study. The decals are intentionally left intact. Before any public or
+        commercial launch, one of the following is required:
       </p>
       <ul>
         <li>clear the trademarks with the rights holders, or</li>
@@ -145,10 +149,10 @@ export function Credits() {
       <h2>Imagery</h2>
       <p>
         Vehicle views on the site are rendered from these two files, live in the
-        browser where WebGL is available; the compact hero uses a still frame captured
-        from the same studio. The gallery uses still images captured from the same
-        studio and the same two models, not third-party vehicle photography. The
-        social-sharing image is a placeholder render from the same studio.
+        browser where WebGL is available; a still frame from the same studio is shown
+        before the live hero is ready. The gallery uses still images captured from the
+        same studio and the same two models, not third-party vehicle photography. The
+        social-sharing image is a render from the same studio.
       </p>
 
       <h2>Typography and software</h2>
