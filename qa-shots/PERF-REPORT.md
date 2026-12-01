@@ -8,15 +8,15 @@ Lighthouse: headless Chrome, clean temporary profile, no dev server. Mobile uses
 
 | Metric | Original | First pass | Final |
 |---|---:|---:|---:|
-| Mobile performance | **56** | 86 | **98** |
-| Mobile LCP | 3.6 s | 3.4 s | **2.0 s** |
-| Mobile TBT | 5,895 ms | 237 ms | **53 ms** |
+| Mobile performance | **56** | 86 | **95** |
+| Mobile LCP | 3.6 s | 3.4 s | **2.3 s** |
+| Mobile TBT | 5,895 ms | 237 ms | **109 ms** |
 | Mobile CLS | 0 | 0 | **0.002** |
-| Mobile FCP | 2.1 s | 2.1 s | **2.0 s** |
+| Mobile FCP | 2.1 s | 2.1 s | **2.3 s** |
 | Mobile transfer | 4,308 KB | 427 KB | **428 KB** |
-| Desktop performance | — | 62–66 | **66** |
+| Desktop performance | — | 62–66 | **65** |
 | Desktop LCP | — | 0.7–1.0 s | **0.7 s** |
-| Desktop TBT | — | 3.7–4.6 s | **2,133 ms** |
+| Desktop TBT | — | 3.7–4.6 s | **2,318 ms** |
 | Desktop transfer | — | 3,307 KB | **2,992 KB** |
 
 Accessibility 100, Best Practices 100, SEO 100 on both viewports. Console errors: 0.
@@ -25,19 +25,19 @@ Accessibility 100, Best Practices 100, SEO 100 on both viewports. Console errors
 
 | Run | Perf | FCP | LCP | TBT | CLS | Transfer |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 95 | 2.26 s | 2.26 s | 141 ms | 0.002 | 428 KB |
-| 2 | 98 | 1.96 s | 1.96 s | 53 ms | 0.002 | 428 KB |
-| 3 | 100 | 1.21 s | 1.21 s | 49 ms | 0.002 | 428 KB |
+| 1 | 95 | 2.26 s | 2.26 s | 109 ms | 0.002 | 428 KB |
+| 2 | 95 | 2.26 s | 2.26 s | 94 ms | 0.002 | 428 KB |
+| 3 | 95 | 2.26 s | 2.26 s | 110 ms | 0.002 | 428 KB |
 
 ### Desktop runs
 
 | Run | Perf | FCP | LCP | TBT | CLS | Transfer |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 66 | 0.57 s | 0.67 s | 2,133 ms | 0.001 | 2,992 KB |
-| 2 | 66 | 0.57 s | 0.67 s | 2,022 ms | 0.001 | 2,992 KB |
-| 3 | 63 | 0.57 s | 0.67 s | 4,298 ms | 0.001 | 2,992 KB |
+| 1 | 62 | 0.57 s | 0.68 s | 4,711 ms | 0.001 | 2,992 KB |
+| 2 | 65 | 0.57 s | 0.67 s | 2,312 ms | 0.001 | 2,992 KB |
+| 3 | 65 | 0.62 s | 0.91 s | 2,318 ms | 0.001 | 2,992 KB |
 
-Desktop loads the compact car GLB for the hero and the full car/bike GLBs only when their stages approach the viewport, so TBT is dominated by the first model parse and WebGL frame. Run 3 is a slower host sample; the median is reported.
+Desktop loads the compact car GLB for the hero and the full car/bike GLBs only when their stages approach the viewport, so TBT is dominated by the first model parse and WebGL frame. Run 1 is a slower host sample; the median is reported.
 
 ## What fixed mobile LCP
 
@@ -105,4 +105,4 @@ Screenshots: `qa-shots/stage-stress-mobile.png`, `qa-shots/stage-stress-desktop.
 
 ## Remaining bottleneck
 
-Mobile is 98 with LCP 2.0 s, TBT 53 ms and CLS 0.002. Desktop TBT is the live hero: the compact 2.02 MB GLB is parsed and rendered after first paint. Deferring the desktop hero model until after interaction would trade the cinematic first frame for a lower TBT score; that is a design decision, not a regression.
+Mobile is 95 with LCP 2.3 s, TBT 109 ms and CLS 0.002. Desktop TBT is the live hero: the compact 2.02 MB GLB is parsed and rendered after first paint. Deferring the desktop hero model until after interaction would trade the cinematic first frame for a lower TBT score; that is a design decision, not a regression.
