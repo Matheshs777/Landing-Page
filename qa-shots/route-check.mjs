@@ -77,8 +77,8 @@ for (const path of [
   '/sitemap.xml',
   '/robots.txt',
 ]) {
-  const res = await page.goto(BASE + path, { waitUntil: 'domcontentloaded' })
-  assetStatus[path] = res?.status()
+  const res = await fetch(BASE + path, { method: 'HEAD' })
+  assetStatus[path] = res.status
 }
 
 console.log(JSON.stringify({ routeMatch, assetMatch, results, refreshes, assetStatus, consoleErrors }, null, 1))
