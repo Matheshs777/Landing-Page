@@ -44,6 +44,22 @@ npm run preview   # serve dist/ at http://localhost:4173/
 The preview must be restarted after each build; it serves the files that existed
 when it started.
 
+## Deploy to Vercel
+
+1. Push the repository to GitHub, GitLab or Bitbucket.
+2. In Vercel, choose **Add New → Project** and import the repository.
+3. Keep the detected **Vite** preset. Build command `npm run build`; output
+   directory `dist`.
+4. Before the first production deploy, replace `https://novaris.example/` in
+   `index.html` (canonical, `og:url`, `og:image`, `twitter:image`) and
+   `public/sitemap.xml` with the real deployment URL.
+5. Deploy, then replace the **Live demo** placeholder at the top of this README
+   with the production URL.
+6. Check `/`, `/privacy`, `/cookies`, `/credits`, `/error` and a random unknown
+   path. Each must load on first request and on refresh. `vercel.json` rewrites
+   non-file routes to `/index.html` and caches `/assets/*` and `/models/*` for a
+   year.
+
 ### Pre-React hero
 
 On phones the hero headline and sub-copy are plain HTML in `index.html`
@@ -112,7 +128,7 @@ those filenames on each build.
 - The VX-01 model carries **Porsche**, **Manthey**, **DHL**, **Goodyear**,
   **Pirelli** and **E-TECH** marks, plus the racing number **91**.
 - The R-01 model carries **DUCATI**, **DUCATI PERFORMANCE**, **DUCATI RACING**,
-  **DUCATI MOTORS**, **SUPERSport S**, the Ducati shield, **Brembo**, **Öhlins**,
+  **DUCATI MOTORS**, **SUPersport S**, the Ducati shield, **Brembo**, **Öhlins**,
   **Pirelli** and **ECE E3/E5/E10** marks; its dashboard displays **RACING**,
   **SPORT**, **URBAN**, **TOURING** and **ABS**.
 - Bodoni Moda and Inter Tight are self-hosted under the SIL Open Font License

@@ -55,8 +55,10 @@ export function Credits() {
             <td>
               Simplified to about 50% fewer triangles and Draco-compressed; textures
               resized and converted to WebP, capped at 2048 px. A derived lower-detail
-              version (1024 px, 40% triangles) is served on compact screens. Livery and
-              materials are as supplied. Scaled uniformly at runtime to 4,601 mm.
+              version (1024 px, 40% triangles) is used for the hero, configurator,
+              editorial thumbnails and compact screens; the full model is used on the two
+              desktop stages. Livery and materials are as supplied. Scaled uniformly at
+              runtime to 4,601 mm.
             </td>
           </tr>
           <tr>
@@ -87,8 +89,10 @@ export function Credits() {
             <td>
               Simplified to about 50% fewer triangles and Draco-compressed; textures
               resized and converted to WebP, capped at 2048 px. A derived lower-detail
-              version (1024 px, 40% triangles) is served on compact screens. Livery and
-              materials are as supplied. Scaled uniformly at runtime to 2,075 mm.
+              version (1024 px, 40% triangles) is used for the hero, configurator,
+              editorial thumbnails and compact screens; the full model is used on the two
+              desktop stages. Livery and materials are as supplied. Scaled uniformly at
+              runtime to 2,075 mm.
             </td>
           </tr>
         </tbody>
@@ -106,8 +110,10 @@ export function Credits() {
         indication of any changes. This page provides the credit and links. Geometry
         is simplified by about 50% and Draco-compressed; textures are resized and
         converted to WebP, capped at 2048 px, with a derived 1024 px compact version
-        for small screens. The models are scaled uniformly at runtime to their stated
-        real-world length. Livery and material assignments are as supplied.
+        for the hero, configurator, editorial thumbnails and small screens. The full
+        model is used on the two desktop stages. The models are scaled uniformly at
+        runtime to their stated real-world length. Livery and material assignments
+        are as supplied.
       </p>
 
       <h2>Trademarks and livery</h2>
