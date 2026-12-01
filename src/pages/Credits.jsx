@@ -6,14 +6,14 @@ export function Credits() {
       eyebrow="Legal"
       title="Asset Credits"
       intro="The models, licences and imagery behind the NOVARIS concept studies. NOVARIS is a fictional marque; the vehicle names VX-01 and R-01 are study labels, not designs claimed by this site."
-      updated="26 November 2026"
+      updated="1 December 2026"
     >
       <h2>Vehicle models</h2>
       <p>
         Both vehicles are third-party glTF assets, supplied for this study and served
-        locally. They are rendered with their original materials; no livery, texture
-        or colour is overridden anywhere on the site. The models depict real-world
-        vehicles and are not original NOVARIS designs.
+        locally. Their livery and materials are as supplied; geometry, texture
+        resolution and delivery format are optimised for the web. The models depict
+        real-world vehicles and are not original NOVARIS designs.
       </p>
 
       <table className="legal__table">
@@ -53,10 +53,10 @@ export function Credits() {
               </a>
             </td>
             <td>
-              Geometry simplified to 50% of its source triangles, then Draco-compressed;
-              textures converted to WebP and capped at 2048 px. A 1024 px, 40% LOD is
-              served on compact screens. Scaled uniformly at runtime to 4,601 mm.
-              Material factors, colour and texture assignments are unchanged.
+              Simplified to about 50% fewer triangles and Draco-compressed; textures
+              resized and converted to WebP, capped at 2048 px. A derived lower-detail
+              version (1024 px, 40% triangles) is served on compact screens. Livery and
+              materials are as supplied. Scaled uniformly at runtime to 4,601 mm.
             </td>
           </tr>
           <tr>
@@ -85,10 +85,10 @@ export function Credits() {
               </a>
             </td>
             <td>
-              Geometry simplified to 50% of its source triangles, then Draco-compressed;
-              textures converted to WebP and capped at 2048 px. A 1024 px, 40% LOD is
-              served on compact screens. Scaled uniformly at runtime to 2,075 mm.
-              Material factors, colour and texture assignments are unchanged.
+              Simplified to about 50% fewer triangles and Draco-compressed; textures
+              resized and converted to WebP, capped at 2048 px. A derived lower-detail
+              version (1024 px, 40% triangles) is served on compact screens. Livery and
+              materials are as supplied. Scaled uniformly at runtime to 2,075 mm.
             </td>
           </tr>
         </tbody>
@@ -103,11 +103,11 @@ export function Credits() {
       <h2>Attribution</h2>
       <p>
         CC BY 4.0 requires credit to the creator, a link to the licence, and an
-        indication of any changes. This page provides the credit and links. The models
-        were simplified and compressed for delivery (50% triangle LOD, Draco geometry,
-        WebP textures capped at 2048 px, plus a 1024 px compact LOD) and uniformly
-        scaled at runtime to their stated real-world length; no surface or material
-        was altered.
+        indication of any changes. This page provides the credit and links. Geometry
+        is simplified by about 50% and Draco-compressed; textures are resized and
+        converted to WebP, capped at 2048 px, with a derived 1024 px compact version
+        for small screens. The models are scaled uniformly at runtime to their stated
+        real-world length. Livery and material assignments are as supplied.
       </p>
 
       <h2>Trademarks and livery</h2>
@@ -131,16 +131,18 @@ export function Credits() {
         <li>remove the logo decals and keep the base paint, subject to the licence.</li>
       </ul>
       <p>
-        Per the brief for this pass, the model is presented unmodified and the issue is
-        documented rather than silently edited.
+        The livery and materials are presented as supplied; geometry and texture
+        resolution are optimised for the web. The trademark issue is documented rather
+        than silently edited.
       </p>
 
       <h2>Imagery</h2>
       <p>
-        Vehicle views on the site are rendered live in the browser from these two
-        files. The gallery uses still images captured from the same studio and the same
-        two models, not third-party vehicle photography. The social-sharing image is a
-        placeholder render from the same studio.
+        Vehicle views on the site are rendered from these two files, live in the
+        browser where WebGL is available; the compact hero uses a still frame captured
+        from the same studio. The gallery uses still images captured from the same
+        studio and the same two models, not third-party vehicle photography. The
+        social-sharing image is a placeholder render from the same studio.
       </p>
 
       <h2>Typography and software</h2>

@@ -9,8 +9,8 @@ import { useViewControls } from '../hooks/useViewControls'
 const viewerId = (vehicle) => (vehicle.id === 'car' ? 'vx01' : 'r01')
 
 /**
- * A viewer-led configurator. The model is shown in its original finish; the
- * only choice is the camera, because touching paint would break that promise.
+ * A viewer-led configurator. The model keeps its supplied finish; the only
+ * choice is the camera. Geometry and texture resolution are optimised for web.
  */
 export function Configurator({
   id,
@@ -52,8 +52,8 @@ export function Configurator({
           <Reveal className="config__selection" delay={0.08}>
             <span className="config__chip config__chip--original" aria-hidden="true" />
             <div>
-              <p className="config__paint">As supplied</p>
-              <p className="config__finish">Unmodified third-party materials</p>
+              <p className="config__paint">Livery as supplied</p>
+              <p className="config__finish">Third-party materials, geometry optimised</p>
             </div>
           </Reveal>
 
@@ -88,7 +88,7 @@ export function Configurator({
               controls={controls}
               interactive
               className="viewer__model"
-              label={`${vehicle.fullName}, ${active.label.toLowerCase()} view, unmodified third-party model.`}
+              label={`${vehicle.fullName}, ${active.label.toLowerCase()} view, third-party model with livery as supplied.`}
             />
             <div className="viewer__chrome">
               <span className="viewer__badge">{active.label}</span>
@@ -114,8 +114,9 @@ export function Configurator({
             </div>
           </div>
           <p className="config__caption">
-            {vehicle.fullName} — third-party model, unmodified materials and livery.
-            Drag to turn the model; scroll drives the stage above.
+            {vehicle.fullName} — third-party model, livery and materials as supplied,
+            geometry optimised for web. Drag to turn the model; scroll drives the stage
+            above.
           </p>
         </Reveal>
       </div>

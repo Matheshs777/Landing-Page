@@ -37,9 +37,9 @@ export function CarSection() {
         vehicle={CAR}
         viewId={viewId}
         onSelect={setViewId}
-        title="As supplied. Five views."
-        lead="The VX-01 is shown with the third-party model's own materials and livery, unmodified. Choose a camera, not a colour. Sponsor marks belong to their owners."
-        note="No material is overridden anywhere on this site. The livery, logos and surface detail are part of the supplied model and remain the property of their respective owners."
+        title="Livery as supplied. Five views."
+        lead="The VX-01 keeps the third-party model's livery and materials as supplied; its geometry is optimised for the web. Choose a camera, not a colour. Sponsor marks belong to their owners."
+        note="The livery, logos and surface detail are as supplied and remain the property of their respective owners. Geometry and texture resolution are optimised for web delivery; no material is overridden."
       />
     </section>
   )

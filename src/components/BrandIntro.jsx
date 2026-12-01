@@ -58,8 +58,8 @@ export function BrandIntro() {
               label="Front three-quarter studio view of the VX-01 nose and bodywork."
             />
             <p className="brand-intro__caption">
-              VX-01, front three-quarter. Third-party model, unmodified livery, lit
-              in the NOVARIS studio.
+              VX-01, front three-quarter. Third-party model, livery as supplied,
+              geometry optimised for web, lit in the NOVARIS studio.
             </p>
             <p className="brand-intro__disclaimer">
               Fictional design exercise. Models by third parties — see{' '}

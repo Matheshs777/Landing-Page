@@ -65,8 +65,8 @@ export const CAR = {
       label: 'Exterior',
       index: '01',
       title: 'One considered form.',
-      text: 'In the supplied model, a low nose, a cab-forward canopy and a fixed rear wing define a silhouette that looks fast at rest. The bodywork and aero parts are shown as authored, with the livery left unmodified.',
-      note: 'Third-party model / unmodified livery',
+      text: 'In the supplied model, a low nose, a cab-forward canopy and a fixed rear wing define a silhouette that looks fast at rest. The bodywork and aero parts keep their supplied shapes, with the livery as supplied; geometry is optimised for web delivery.',
+      note: 'Third-party model / livery as supplied',
       camera: { position: [4.9, 1.6, 4.8], target: [0, 0.55, 0] },
     },
     {
