@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://novaris.example/sitemap.xml
+Sitemap: https://novaris-works.vercel.app/sitemap.xml

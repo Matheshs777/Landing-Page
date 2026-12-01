@@ -3,7 +3,7 @@
 A fictional luxury performance marque, presented as two live 3D concept studies.
 React + Vite front end; vehicles are third-party CC BY 4.0 glTF models.
 
-**Live demo:** _add Vercel URL after deploying_
+**Live demo:** https://novaris-works.vercel.app/
 
 ![NOVARIS home page on desktop](docs/hero-desktop.png)
 
