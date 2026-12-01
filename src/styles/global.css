@@ -13,6 +13,17 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Hero-only subset (see scripts/build-hero-font.mjs). The pre-React headline
+   in index.html must paint in the correct face without waiting for the full
+   font, so this small file is preloaded and blocking. */
+@font-face {
+  font-family: 'Bodoni Hero';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/bodoni-hero.woff2') format('woff2');
+}
+
 @font-face {
   font-family: 'Bodoni Moda';
   font-style: italic;
@@ -467,6 +478,10 @@ ol {
 .hero--static-copy .hero__actions,
 .hero--static-copy .hero__foot {
   visibility: hidden;
+}
+
+.hero--static-copy .hero__title {
+  font-family: 'Bodoni Hero', var(--serif);
 }
 
 @media (max-width: 820px) {
