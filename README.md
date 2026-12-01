@@ -41,23 +41,31 @@ The original downloads are **not committed**. Fetch them from the sources in
 
 ```bash
 # Full-detail model: 50% triangles, 2048 px WebP textures, Draco
-npx gltf-transform optimize <source.glb> public/models/car/supercar.glb \
+npx gltf-transform optimize <source.glb> public/models/car/supercar-v3.glb \
   --compress draco --texture-compress webp --texture-size 2048 \
   --simplify true --simplify-ratio 0.5 --simplify-error 0.001 \
   --palette false --prune-solid-textures false --join false --instance false
 
-# Compact LOD for phones: 40% triangles, 1024 px textures
-npx gltf-transform optimize <source.glb> public/models/car/supercar-1024.glb \
+# Compact LOD for thumbnails and phones: 40% triangles, 1024 px textures
+npx gltf-transform optimize <source.glb> public/models/car/supercar-v3-1024.glb \
   --compress draco --texture-compress webp --texture-size 1024 \
   --simplify true --simplify-ratio 0.4 --simplify-error 0.001 \
   --palette false --prune-solid-textures false --join false --instance false
 ```
 
-Repeat for `public/models/bike/superbike.glb` and `superbike-1024.glb`. The
-compact LOD is used below the 820 px breakpoint. Keep the authored material
-split, UVs and livery intact; the simplification is geometry and texture
-resolution only. Verify triangle counts and texture sizes afterwards with
+Repeat for `public/models/bike/superbike-v3.glb` and
+`superbike-v3-1024.glb`. The compact LOD is used for non-stage thumbnails and
+below the 820 px breakpoint. Keep the authored material split, UVs and livery
+intact; the simplification is geometry and texture resolution only. Verify
+triangle counts and texture sizes afterwards with
 `npx gltf-transform inspect <file.glb>`.
+
+**Model filenames are immutable.** `/models/*` is cached for a year, so never
+overwrite a filename that has been deployed. Whenever a GLB changes, bump the
+version suffix (`-v3` to `-v4`, or use a content hash), update
+`src/config/vehicles.js`, and keep the previous file until the new one is live.
+The same rule applies to every asset under `/assets/*`; Vite already hashes
+those filenames on each build.
 
 ## Licence notes
 
