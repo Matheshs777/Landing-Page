@@ -18,6 +18,12 @@ function ScrollManager() {
   const location = useLocation()
 
   useEffect(() => {
+    // The pre-React text layer is only for the home hero. Keep it in the DOM
+    // so it can be reused on the way back, but hide it on other routes.
+    document.documentElement.classList.toggle(
+      'has-static-hero',
+      location.pathname === '/',
+    )
     scrollToRoute(location)
     const timer = window.setTimeout(() => ScrollTrigger.refresh(), 220)
     return () => window.clearTimeout(timer)

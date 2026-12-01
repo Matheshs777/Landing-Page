@@ -63,18 +63,6 @@ export function Hero() {
           )
       }
 
-      gsap.to(content.current, {
-        yPercent: -7,
-        autoAlpha: 0.25,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
-
       gsap.to(media.current, {
         yPercent: 6,
         scale: 1.04,
@@ -87,16 +75,33 @@ export function Hero() {
         },
       })
 
-      gsap.to('.hero__title', {
-        yPercent: -10,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.6,
-        },
-      })
+      // On phones the text is painted by the static layer in index.html. The
+      // React copy is hidden, so a content/title parallax would only move the
+      // buttons out from under the headline. Let the whole hero scroll as one.
+      if (!compact) {
+        gsap.to(content.current, {
+          yPercent: -7,
+          autoAlpha: 0.25,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: root.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        })
+
+        gsap.to('.hero__title', {
+          yPercent: -10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: root.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        })
+      }
     }, root)
 
     return () => context.revert()
@@ -114,7 +119,12 @@ export function Hero() {
   }
 
   return (
-    <section className="hero" id="home" ref={root} onPointerMove={onPointerMove}>
+    <section
+      className={`hero ${compact ? 'hero--compact' : ''}`}
+      id="home"
+      ref={root}
+      onPointerMove={onPointerMove}
+    >
       <div className="hero__media" ref={media}>
         <ModelViewer
           id="vx01"

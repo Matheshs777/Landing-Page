@@ -450,15 +450,36 @@ ol {
   background: var(--ink);
 }
 
-/* Pre-React hero shell in index.html. It is a phone-first paint aid, not a
-   second design: React replaces it with the identical hero on mount. */
-.hero.hero--static {
+/* Pre-React text layer in index.html. It is a phone-first paint aid, not a
+   second design: React renders identical text invisibly underneath on mobile
+   and the live hero owns desktop. */
+.hero.hero--static-copy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
   display: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.hero--static-copy .hero__actions,
+.hero--static-copy .hero__foot {
+  visibility: hidden;
 }
 
 @media (max-width: 820px) {
-  html.has-static-hero .hero.hero--static {
+  html.has-static-hero .hero.hero--static-copy {
     display: flex;
+  }
+
+  /* The static layer paints this text; keep the React copy in flow but out of
+     the paint and accessibility tree. */
+  .hero--compact .hero__content > .eyebrow,
+  .hero--compact .hero__title,
+  .hero--compact .hero__support {
+    visibility: hidden;
   }
 }
 
