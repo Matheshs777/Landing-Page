@@ -34,6 +34,7 @@ export function StatBand({
             <ModelViewer
               id={viewerId}
               view={view}
+              lod="compact"
               className="band__viewer"
               label={mediaLabel}
             />

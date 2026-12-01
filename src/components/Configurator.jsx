@@ -87,6 +87,7 @@ export function Configurator({
               view={active.camera}
               controls={controls}
               interactive
+              lod="compact"
               className="viewer__model"
               label={`${vehicle.fullName}, ${active.label.toLowerCase()} view, third-party model with livery as supplied.`}
             />

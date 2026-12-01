@@ -54,6 +54,7 @@ export function BrandIntro() {
             <ModelViewer
               id="vx01"
               view="brand"
+              lod="compact"
               className="brand-intro__viewer"
               label="Front three-quarter studio view of the VX-01 nose and bodywork."
             />

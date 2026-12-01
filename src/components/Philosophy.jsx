@@ -24,6 +24,7 @@ export function Philosophy() {
             <ModelViewer
               id="r01"
               view="philosophy"
+              lod="compact"
               className="philosophy__viewer"
               label="The R-01 concept superbike in a low three-quarter studio view."
             />

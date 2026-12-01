@@ -58,6 +58,7 @@ export function Finale() {
         <ModelViewer
           id="vx01"
           view={compact ? 'finaleCompact' : 'finale'}
+          lod="compact"
           className="finale__viewer"
           label="The VX-01 concept automobile seen from the rear three-quarter in a dark studio."
         />

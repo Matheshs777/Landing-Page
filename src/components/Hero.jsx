@@ -138,6 +138,7 @@ export function Hero() {
           posterPriority="high"
           autoRotate
           liveOnCompact={false}
+          lod="compact"
           className="hero__viewer"
           label={
             compact
