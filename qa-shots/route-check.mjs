@@ -39,11 +39,12 @@ for (const route of routes) {
   await new Promise((r) => setTimeout(r, 500))
   const state = await page.evaluate(() => ({
     title: document.title,
-    h1: document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim(),
+    h1: document.querySelector('#root h1')?.textContent.replace(/\s+/g, ' ').trim(),
     status: document.body.innerText.includes('This road is not on the map.')
       ? 404
       : 200,
     staticHero: getComputedStyle(document.getElementById('static-hero')).display,
+    staticHidden: document.getElementById('static-hero').hidden,
     hasClass: document.documentElement.classList.contains('has-static-hero'),
     overflow: document.documentElement.scrollWidth > window.innerWidth,
   }))
@@ -60,7 +61,7 @@ for (const route of routes) {
     path: route.path,
     title: await page.title(),
     h1: await page.evaluate(() =>
-      document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim(),
+      document.querySelector('#root h1')?.textContent.replace(/\s+/g, ' ').trim(),
     ),
   })
 }

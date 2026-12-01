@@ -20,10 +20,12 @@ function ScrollManager() {
   useEffect(() => {
     // The pre-React text layer is only for the home hero. Keep it in the DOM
     // so it can be reused on the way back, but hide it on other routes.
-    document.documentElement.classList.toggle(
-      'has-static-hero',
-      location.pathname === '/',
-    )
+    const home = location.pathname === '/'
+    document.documentElement.classList.toggle('has-static-hero', home)
+    // Keep the hidden home heading out of the accessibility tree and the
+    // document outline on legal, error and 404 routes.
+    const staticHero = document.getElementById('static-hero')
+    if (staticHero) staticHero.hidden = !home
     scrollToRoute(location)
     const timer = window.setTimeout(() => ScrollTrigger.refresh(), 220)
     return () => window.clearTimeout(timer)
