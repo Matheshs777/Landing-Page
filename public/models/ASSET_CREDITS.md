@@ -10,7 +10,7 @@ Models installed: **26 November 2026**.
 
 ## 1. NOVARIS VX-01 study
 
-- **File:** `public/models/car/supercar.glb`
+- **File:** `public/models/car/supercar-v2.glb`
 - **Title (from metadata):** 2024 Porsche 992 GT3 R
 - **Creator:** Dave Love (`Tyler_Dave`) — https://sketchfab.com/Tyler_Dave
 - **Source:** https://sketchfab.com/3d-models/2024-porsche-992-gt3-r-b76c9b2ae2d548c3869426eac4ab8a19
@@ -25,7 +25,7 @@ Models installed: **26 November 2026**.
 
 ## 2. NOVARIS R-01 study
 
-- **File:** `public/models/bike/superbike.glb`
+- **File:** `public/models/bike/superbike-v2.glb`
 - **Title (from metadata):** Sports Bike
 - **Creator:** Futurealiti — https://sketchfab.com/futurealiti
 - **Source:** https://sketchfab.com/3d-models/sports-bike-a80259b859c842d5824c25c61e0fc421
