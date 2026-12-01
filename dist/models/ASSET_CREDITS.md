@@ -86,21 +86,25 @@ The CC BY 4.0 licence covers the model author's copyright only. It does not
 grant rights to the real-world trademarks visible in the livery.
 
 - The VX-01 model carries **Porsche**, **Manthey**, **DHL**, **Goodyear**,
-  **Pirelli** and **E-TECH** marks, plus the racing number 91.
-- The R-01 model carries manufacturer and sponsor marks of its own.
+  **Pirelli** and **E-TECH** marks, plus the racing number **91**.
+- The R-01 model carries **DUCATI**, **DUCATI PERFORMANCE**, **DUCATI RACING**,
+  **DUCATI MOTORS**, **SUPersport S**, the Ducati shield, **Brembo**,
+  **Öhlins**, **Pirelli** and **ECE E3/E5/E10** marks; its dashboard displays
+  **RACING**, **SPORT**, **URBAN**, **TOURING** and **ABS**.
 
-NOVARIS is fictional and is not associated with any of these companies. Using
-the models as-is is fine for a private, non-commercial design study with
-attribution. Before a public or commercial launch, choose one:
+NOVARIS is fictional and is not associated with Porsche, Ducati, or any other
+manufacturer or sponsor named above. Using the models as-is is fine for a
+private, non-commercial design study with attribution. Before a public or
+commercial launch, choose one:
 
 1. **Clear the marks** with the rights holders.
 2. **Replace the livery texture** with a neutral one, keeping the model's body
    colour and geometry (a texture-only change that keeps the material setup).
 3. **Remove the logo decals**, keeping the base paint, subject to the licence.
 
-The livery and materials are presented as supplied; geometry and texture resolution
-are optimised for the web. The trademark issue is documented rather than silently
-edited.
+The decals are intentionally left intact. The livery and materials are presented
+as supplied; geometry and texture resolution are optimised for the web. The
+trademark issue is documented rather than silently edited.
 
 ## Imagery
 

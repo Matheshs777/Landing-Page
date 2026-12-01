@@ -82,5 +82,21 @@ for (const path of [
   assetStatus[path] = res.status
 }
 
-console.log(JSON.stringify({ routeMatch, assetMatch, results, refreshes, assetStatus, consoleErrors }, null, 1))
+const summary = {
+  routeMatch,
+  assetMatch,
+  routes: results.map((r) => ({
+    path: r.path,
+    title: r.title,
+    h1: r.h1,
+    status: r.status,
+    staticHidden: r.staticHidden,
+    hasStaticHeroClass: r.hasClass,
+    overflow: r.overflow,
+  })),
+  refreshes: refreshes.map((r) => ({ path: r.path, title: r.title, h1: r.h1 })),
+  assetStatus,
+  consoleErrors,
+}
+console.log(JSON.stringify(summary, null, 1))
 await browser.close()
