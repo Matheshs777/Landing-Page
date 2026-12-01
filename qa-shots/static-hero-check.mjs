@@ -26,7 +26,8 @@ page.on('request', async (request) => {
   request.continue()
 })
 
-await page.goto('http://localhost:4173/', { waitUntil: 'domcontentloaded' })
+await page.goto('http://localhost:4173/', { waitUntil: 'commit' })
+await page.waitForSelector('.hero--static', { timeout: 10000 })
 await new Promise((resolve) => setTimeout(resolve, 900))
 const staticState = await page.evaluate(() => {
   const h1 = document.querySelector('.hero--static .hero__title')
