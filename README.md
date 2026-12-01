@@ -3,6 +3,28 @@
 A fictional luxury performance marque, presented as two live 3D concept studies.
 React + Vite front end; vehicles are third-party CC BY 4.0 glTF models.
 
+**Live demo:** _add Vercel URL after deploying_
+
+![NOVARIS home page on desktop](docs/hero-desktop.png)
+
+<p align="center">
+  <img src="docs/hero-mobile.png" width="260" alt="NOVARIS home page on a phone, showing the hero headline over the dark studio" />
+</p>
+
+<p align="center">
+  <img src="docs/credits.png" width="520" alt="NOVARIS asset credits page listing the model authors, licences and changes" />
+</p>
+
+## Features
+
+- Two scroll-driven 3D stages: the VX-01 automobile and R-01 superbike, each with five camera presets.
+- A camera-only configurator. Paint and materials are not editable, so the supplied livery stays intact.
+- Responsive LOD: compact GLBs power the hero, configurator and editorial thumbnails; the two desktop stages use the full-detail models.
+- Viewers arm after first paint and idle, only when near the viewport; Draco decoding runs in Web Workers.
+- Reduced-motion support, keyboard-operable controls, visible focus states and a skip link.
+- Privacy, cookie and asset-credit pages, plus a consent banner that stores only the chosen preference.
+- SEO and social metadata with a 1200 x 630 Open Graph render.
+
 ## Requirements
 
 Node.js 20+ and npm. Install once:
@@ -39,6 +61,10 @@ The original downloads are **not committed**. Fetch them from the sources in
 `public/models/ASSET_CREDITS.md`, then run the checked-in
 `@gltf-transform/cli` (4.5.1):
 
+The current build serves `supercar-v2.glb` / `supercar-v2-1024.glb` and
+`superbike-v2.glb` / `superbike-v2-1024.glb`. The example below writes a new
+`-v3` pair; use the next free suffix whenever the source or processing changes.
+
 ```bash
 # Full-detail model: 50% triangles, 2048 px WebP textures, Draco
 npx gltf-transform optimize <source.glb> public/models/car/supercar-v3.glb \
@@ -54,15 +80,16 @@ npx gltf-transform optimize <source.glb> public/models/car/supercar-v3-1024.glb 
 ```
 
 Repeat for `public/models/bike/superbike-v3.glb` and
-`superbike-v3-1024.glb`. The compact LOD is used for non-stage thumbnails and
-below the 820 px breakpoint. Keep the authored material split, UVs and livery
-intact; the simplification is geometry and texture resolution only. Verify
-triangle counts and texture sizes afterwards with
+`superbike-v3-1024.glb`. The compact LOD is used for the hero, configurator,
+editorial thumbnails and below the 820 px breakpoint. The full model is
+reserved for the two scroll-driven stages. Keep the authored material split,
+UVs and livery intact; the simplification is geometry and texture resolution
+only. Verify triangle counts and texture sizes afterwards with
 `npx gltf-transform inspect <file.glb>`.
 
 **Model filenames are immutable.** `/models/*` is cached for a year, so never
 overwrite a filename that has been deployed. Whenever a GLB changes, bump the
-version suffix (`-v3` to `-v4`, or use a content hash), update
+version suffix (`-v2` to `-v3`, or use a content hash), update
 `src/config/vehicles.js`, and keep the previous file until the new one is live.
 The same rule applies to every asset under `/assets/*`; Vite already hashes
 those filenames on each build.
@@ -73,14 +100,23 @@ those filenames on each build.
   licence link) is on the Asset credits page (`src/pages/Credits.jsx`) and in
   `public/models/ASSET_CREDITS.md`. Keep it if you reuse or redistribute them.
 - The models were simplified, Draco-compressed, texture-resized to WebP and given
-  a derived lower-detail mobile LOD. Livery and material assignments are as
-  supplied; geometry, texture resolution and delivery format are optimised for
-  the web.
+  a derived lower-detail LOD. The compact LOD is used for the hero, configurator,
+  editorial thumbnails and all viewports below 820 px; the full model is used on
+  the two desktop stages. Livery and material assignments are as supplied;
+  geometry, texture resolution and delivery format are optimised for the web.
 - CC BY covers the model authors' copyright only. The liveries carry real
-  manufacturer and sponsor trademarks. Clear them, replace the livery texture or
-  remove the decals before any public or commercial launch. Details and options
-  are in `public/models/ASSET_CREDITS.md`.
+  manufacturer and sponsor trademarks, and the decals are intentionally left
+  intact. Clear them, replace the livery texture or remove the decals before any
+  public or commercial launch. Details and options are in
+  `public/models/ASSET_CREDITS.md`.
+- The VX-01 model carries **Porsche**, **Manthey**, **DHL**, **Goodyear**,
+  **Pirelli** and **E-TECH** marks, plus the racing number **91**.
+- The R-01 model carries **DUCATI**, **DUCATI PERFORMANCE**, **DUCATI RACING**,
+  **DUCATI MOTORS**, **SUPERSport S**, the Ducati shield, **Brembo**, **Öhlins**,
+  **Pirelli** and **ECE E3/E5/E10** marks; its dashboard displays **RACING**,
+  **SPORT**, **URBAN**, **TOURING** and **ABS**.
 - Bodoni Moda and Inter Tight are self-hosted under the SIL Open Font License
   1.1. three.js, React Three Fiber and drei are MIT.
 
-NOVARIS is fictional and is not associated with any vehicle manufacturer.
+NOVARIS is fictional and is not associated with Porsche, Ducati, or any other
+vehicle manufacturer or sponsor named above.
