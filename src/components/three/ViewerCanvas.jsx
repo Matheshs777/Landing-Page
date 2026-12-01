@@ -25,6 +25,7 @@ export default function ViewerCanvas({
   float = false,
   quality = 'high',
   compact = false,
+  compactModel = false,
   live = true,
   onReady,
   onError,
@@ -64,7 +65,7 @@ export default function ViewerCanvas({
         <Studio quality={quality} live={float} />
         <Vehicle
           id={id}
-          compact={compact}
+          compact={compactModel}
           controls={controls}
           autoRotate={autoRotate}
         />

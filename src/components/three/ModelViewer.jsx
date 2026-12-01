@@ -45,6 +45,7 @@ export function ModelViewer({
   posterMobile,
   posterPriority,
   liveOnCompact = true,
+  lod = 'auto',
   onReady,
 }) {
   const frameRef = useRef(null)
@@ -54,6 +55,7 @@ export function ModelViewer({
   const [failure, setFailure] = useState(null)
   const [attempt, setAttempt] = useState(0)
   const [armed, setArmed] = useState(false)
+  const [paintReady, setPaintReady] = useState(false)
   const [posterFailed, setPosterFailed] = useState(false)
   const inView = useOnScreen(frameRef, '240px')
   const visible = useOnScreen(frameRef, '80px')
@@ -63,6 +65,9 @@ export function ModelViewer({
   const [supported] = useState(hasWebGL)
 
   const resolvedQuality = quality ?? (compact ? 'low' : 'high')
+  // Full detail is reserved for the scroll-driven stages. Hero, configurator
+  // and the small editorial viewers use the compact LOD on every viewport.
+  const compactModel = lod === 'compact' || (lod === 'auto' && compact)
   const camera = useMemo(
     () => resolveCamera(vehicle, view) ?? vehicle.presets[1].camera,
     [vehicle, view],
@@ -99,10 +104,36 @@ export function ModelViewer({
       <div className="model-viewer__placeholder" aria-hidden="true" />
     )
 
-  // Let the first paint (headline, consent copy, text) settle before three.js
-  // and the GLB compete for the main thread.
+  // Wait for the browser's first paint, then the load event, before three.js
+  // and the GLB are allowed to compete for the main thread. A stage that
+  // scrolls into view later is armed on its own intersection, so deep links
+  // and fast scrolling still get a live model.
   useEffect(() => {
-    if (!inView) return undefined
+    let raf1
+    let raf2
+    let timer
+    const markPainted = () => {
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => setPaintReady(true))
+      })
+    }
+    if (document.readyState === 'complete') {
+      markPainted()
+    } else {
+      window.addEventListener('load', markPainted, { once: true })
+      // A stalled third-party request must not block the studio forever.
+      timer = window.setTimeout(markPainted, 2500)
+    }
+    return () => {
+      window.removeEventListener('load', markPainted)
+      window.clearTimeout(timer)
+      window.cancelAnimationFrame(raf1)
+      window.cancelAnimationFrame(raf2)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!inView || !paintReady) return undefined
     let idle
     let timer
     if (typeof window.requestIdleCallback === 'function') {
@@ -114,7 +145,7 @@ export function ModelViewer({
       if (idle) window.cancelIdleCallback(idle)
       if (timer) window.clearTimeout(timer)
     }
-  }, [inView])
+  }, [inView, paintReady])
 
   // A viewer that scrolls away gives its context back. The GLB stays cached,
   // so returning to it is a rebuild, not a re-download.
@@ -197,6 +228,7 @@ export function ModelViewer({
               float={shouldFloat}
               quality={resolvedQuality}
               compact={compact}
+              compactModel={compactModel}
               live={live}
               onError={() => setFailure('context')}
               onReady={() => {
