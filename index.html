@@ -11,6 +11,16 @@
     <meta name="theme-color" content="#060708" />
     <meta name="color-scheme" content="dark" />
     <meta name="robots" content="index, follow" />
+    <script>
+      // Show the pre-React hero only on the home route. Deep links should not
+      // flash the home hero before their page mounts.
+      if (
+        window.location.pathname === '/' ||
+        window.location.pathname === '/index.html'
+      ) {
+        document.documentElement.classList.add('has-static-hero')
+      }
+    </script>
     <link rel="canonical" href="https://novaris.example/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta property="og:title" content="NOVARIS — Beyond the Machine" />
@@ -48,9 +58,95 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Pre-React paint for phones. React replaces this on mount; the
+           headline and sub-copy are plain HTML so they are the LCP, not a
+           side effect of the JS entrance timeline. -->
+      <section class="hero hero--static" id="home">
+        <div class="hero__media">
+          <div
+            class="model-viewer hero__viewer"
+            role="img"
+            aria-label="The NOVARIS VX-01 concept automobile in a dark studio."
+          >
+            <picture class="model-viewer__picture">
+              <source
+                media="(max-width: 820px)"
+                srcset="/images/hero-poster-mobile.jpg"
+              />
+              <img
+                class="model-viewer__poster"
+                src="/images/hero-poster.jpg"
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                loading="eager"
+                fetchpriority="high"
+                draggable="false"
+              />
+            </picture>
+          </div>
+        </div>
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="hero__grain" aria-hidden="true"></div>
+
+        <div class="hero__rail" aria-hidden="true">
+          <span>VX-01</span>
+          <span class="hero__rail-line"></span>
+          <span>R-01</span>
+        </div>
+
+        <div class="hero__content container">
+          <p class="eyebrow">NOVARIS — Concept studies MMXXVII</p>
+
+          <h1 class="hero__title">
+            <span class="hero__line-mask">
+              <span class="hero__line">BEYOND</span>
+            </span>
+            <span class="hero__line-mask">
+              <span class="hero__line">THE MACHINE.</span>
+            </span>
+          </h1>
+
+          <p class="hero__support">
+            Precision engineered. Emotion driven. Designed for what comes next.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--solid" href="#automobile">
+              DISCOVER THE AUTOMOBILE
+            </a>
+            <a class="btn btn--ghost" href="#brand">EXPLORE THE BRAND</a>
+          </div>
+        </div>
+
+        <div class="hero__foot container">
+          <div class="hero__foot-item">
+            <span class="hero__foot-index">01</span>
+            <span>VX-01 — Automobile</span>
+          </div>
+          <div class="hero__foot-item hero__foot-item--mid">
+            <span class="hero__foot-index">02</span>
+            <span>R-01 — Superbike</span>
+          </div>
+          <div class="hero__foot-item hero__foot-item--end">
+            <span>Stuttgart, DE</span>
+            <a class="hero__scroll" href="#brand">
+              <span>Scroll</span>
+              <span class="hero__scroll-line" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <noscript>
+      <style>
+        #root {
+          display: none !important;
+        }
+      </style>
       <div
         style="
           min-height: 100vh;
