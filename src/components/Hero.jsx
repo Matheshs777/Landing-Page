@@ -11,6 +11,10 @@ export function Hero() {
   const content = useRef(null)
   const reduced = usePrefersReducedMotion()
   const compact = useMediaQuery('(max-width: 820px)')
+  // On phones the visible headline is the static layer in index.html. The
+  // React copy is only a layout placeholder there, so it must not be a second
+  // h1 in the document.
+  const TitleTag = compact ? 'div' : 'h1'
 
   useEffect(() => {
     if (reduced) return undefined
@@ -157,7 +161,10 @@ export function Hero() {
           NOVARIS — Concept studies MMXXVII
         </p>
 
-        <h1 className="hero__title">
+        <TitleTag
+          className="hero__title"
+          aria-hidden={compact ? 'true' : undefined}
+        >
           <span className="hero__line-mask">
             <span className="hero__line" data-hero="line">
               BEYOND
@@ -168,7 +175,7 @@ export function Hero() {
               THE MACHINE.
             </span>
           </span>
-        </h1>
+        </TitleTag>
 
         <p className="hero__support" data-hero="support">
           Precision engineered. Emotion driven. Designed for what comes next.
