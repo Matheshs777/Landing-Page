@@ -450,6 +450,18 @@ ol {
   background: var(--ink);
 }
 
+/* Pre-React hero shell in index.html. It is a phone-first paint aid, not a
+   second design: React replaces it with the identical hero on mount. */
+.hero.hero--static {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  html.has-static-hero .hero.hero--static {
+    display: flex;
+  }
+}
+
 .hero__media {
   position: absolute;
   inset: -2%;
