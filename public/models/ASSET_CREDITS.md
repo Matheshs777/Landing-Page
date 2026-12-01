@@ -75,8 +75,8 @@ gltf-transform optimize <input> <output> \
 - Centres each model on X/Z, drops its lowest point to the studio floor and
   scales it uniformly to its declared real-world length.
 - Colour, maps and surface values are as supplied. Texture maps are resized and
-  converted to WebP for delivery; material assignments are not overridden.
-- No paint picker, no material overrides, no CSS filters on the canvas.
+  converted to WebP for delivery; material assignments are as supplied.
+- No paint picker and no CSS filters on the canvas.
 
 ## Trademarks and livery — action required before launch
 
@@ -93,7 +93,7 @@ attribution. Before a public or commercial launch, choose one:
 
 1. **Clear the marks** with the rights holders.
 2. **Replace the livery texture** with a neutral one, keeping the model's body
-   colour and geometry (a texture-only change, no material override).
+   colour and geometry (a texture-only change that keeps the material setup).
 3. **Remove the logo decals**, keeping the base paint, subject to the licence.
 
 The livery and materials are presented as supplied; geometry and texture resolution

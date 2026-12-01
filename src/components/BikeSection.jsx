@@ -39,7 +39,7 @@ export function BikeSection() {
         onSelect={setViewId}
         title="Livery as supplied. Five views."
         lead="The R-01 keeps the third-party model's livery and materials as supplied; its geometry is optimised for the web. The fairing, rims, engine castings and hardware render from the file's own textures."
-        note="Manufacturer and sponsor marks on the model remain the property of their owners. Geometry and texture resolution are optimised for web delivery; no material is overridden."
+        note="Manufacturer and sponsor marks on the model remain the property of their owners. Geometry and texture resolution are optimised for web delivery; material assignments are as supplied."
       />
     </section>
   )

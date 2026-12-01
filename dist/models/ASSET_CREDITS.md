@@ -1,7 +1,8 @@
 # Asset credits
 
-Both vehicles are third-party glTF models served locally. They render with their
-original materials, textures and colours; nothing is overridden at runtime.
+Both vehicles are third-party glTF models served locally. Their livery and material
+assignments are as supplied; geometry, texture resolution and delivery format are
+optimised for the web.
 
 Models installed: **26 November 2026**.
 
@@ -19,7 +20,8 @@ Models installed: **26 November 2026**.
   decals and manufacturer badges intact.
 - **Normalisation:** Authored at roughly 1:96 scale. The viewer scales the whole
   scene uniformly to the 4,601 mm length declared in `src/config/vehicles.js`.
-  No mesh or material is edited.
+  The mesh is simplified and Draco-compressed for delivery; livery and material
+  assignments are unchanged.
 
 ## 2. NOVARIS R-01 study
 
@@ -32,7 +34,8 @@ Models installed: **26 November 2026**.
 - **Content:** Fully faired production-derived superbike with its original paint
   and decals.
 - **Normalisation:** Authored in metres. Uniformly scaled to the 2,075 mm length
-  declared in config. No mesh or material is edited.
+  declared in config. The mesh is simplified and Draco-compressed for delivery;
+  livery and material assignments are unchanged.
 
 ---
 
@@ -56,8 +59,8 @@ gltf-transform optimize <input> <output> \
 
 - Geometry: simplified to 50% of the source triangle count, then Draco-compressed
   and decoded locally from `public/draco/`.
-- Textures: re-encoded to WebP, capped at 2048 px. No material factors, colours
-  or texture assignments were changed.
+- Textures: resized and re-encoded to WebP, capped at 2048 px. Material factors,
+  colours and texture assignments are unchanged.
 - Palette merging, mesh joining and GPU instancing are disabled so the authored
   material split and silhouettes survive.
 - A compact LOD (`*-1024.glb`) is generated with a 40% triangle budget and a
@@ -71,8 +74,9 @@ gltf-transform optimize <input> <output> \
   compact viewports select the `*-1024.glb` LOD instead.
 - Centres each model on X/Z, drops its lowest point to the studio floor and
   scales it uniformly to its declared real-world length.
-- Colour, maps and surface values are untouched.
-- No paint picker, no material overrides, no CSS filters on the canvas.
+- Colour, maps and surface values are as supplied. Texture maps are resized and
+  converted to WebP for delivery; material assignments are as supplied.
+- No paint picker and no CSS filters on the canvas.
 
 ## Trademarks and livery — action required before launch
 
@@ -89,11 +93,12 @@ attribution. Before a public or commercial launch, choose one:
 
 1. **Clear the marks** with the rights holders.
 2. **Replace the livery texture** with a neutral one, keeping the model's body
-   colour and geometry (a texture-only change, no material override).
+   colour and geometry (a texture-only change that keeps the material setup).
 3. **Remove the logo decals**, keeping the base paint, subject to the licence.
 
-Per the brief, this pass presents the models unmodified and documents the issue
-rather than silently editing them.
+The livery and materials are presented as supplied; geometry and texture resolution
+are optimised for the web. The trademark issue is documented rather than silently
+edited.
 
 ## Imagery
 

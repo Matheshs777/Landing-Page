@@ -16,50 +16,52 @@ export function Hero() {
     if (reduced) return undefined
 
     const context = gsap.context(() => {
-      // Phones get a shorter entrance: the headline is the LCP element, so a
-      // long masked reveal directly delays the largest paint.
-      const lineDuration = compact ? 0.55 : 1.25
-      const timeline = gsap.timeline({
-        defaults: { ease: 'power3.out' },
-        delay: compact ? 0 : 0.15,
-      })
+      // Phones paint the headline from the static HTML in index.html, so React
+      // must not hide it again. The entrance timeline is desktop-only; the
+      // scroll-linked parallax below still runs on both.
+      if (!compact) {
+        const timeline = gsap.timeline({
+          defaults: { ease: 'power3.out' },
+          delay: 0.15,
+        })
 
-      timeline
-        .from('[data-hero="eyebrow"]', { autoAlpha: 0, y: 14, duration: compact ? 0.45 : 0.8 })
-        .from(
-          '[data-hero="line"]',
-          {
-            yPercent: 112,
-            duration: lineDuration,
-            stagger: compact ? 0.05 : 0.09,
-          },
-          compact ? '-=0.25' : '-=0.45',
-        )
-        .from(
-          '[data-hero="support"]',
-          { autoAlpha: 0, y: 18, duration: 0.9 },
-          '-=0.75',
-        )
-        .from(
-          '[data-hero="actions"] > *',
-          { autoAlpha: 0, y: 16, duration: 0.8, stagger: 0.07 },
-          '-=0.6',
-        )
-        .from(
-          '[data-hero="foot"] > *',
-          { autoAlpha: 0, y: 12, duration: 0.7, stagger: 0.06 },
-          '-=0.55',
-        )
-        .from(
-          '.hero__rail-line',
-          { scaleY: 0, duration: 1.4, transformOrigin: 'top' },
-          '-=0.9',
-        )
-        .from(
-          media.current,
-          { scale: 1.06, autoAlpha: 0, duration: compact ? 0.55 : 1.1 },
-          0,
-        )
+        timeline
+          .from('[data-hero="eyebrow"]', { autoAlpha: 0, y: 14, duration: 0.8 })
+          .from(
+            '[data-hero="line"]',
+            {
+              yPercent: 112,
+              duration: 1.25,
+              stagger: 0.09,
+            },
+            '-=0.45',
+          )
+          .from(
+            '[data-hero="support"]',
+            { autoAlpha: 0, y: 18, duration: 0.9 },
+            '-=0.75',
+          )
+          .from(
+            '[data-hero="actions"] > *',
+            { autoAlpha: 0, y: 16, duration: 0.8, stagger: 0.07 },
+            '-=0.6',
+          )
+          .from(
+            '[data-hero="foot"] > *',
+            { autoAlpha: 0, y: 12, duration: 0.7, stagger: 0.06 },
+            '-=0.55',
+          )
+          .from(
+            '.hero__rail-line',
+            { scaleY: 0, duration: 1.4, transformOrigin: 'top' },
+            '-=0.9',
+          )
+          .from(
+            media.current,
+            { scale: 1.06, autoAlpha: 0, duration: 1.1 },
+            0,
+          )
+      }
 
       gsap.to(content.current, {
         yPercent: -7,
