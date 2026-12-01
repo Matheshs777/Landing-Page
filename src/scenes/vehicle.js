@@ -7,7 +7,9 @@ import { VEHICLES } from '../config/vehicles'
 /**
  * One authored GLB per vehicle, plus a lower-detail compact LOD derived from
  * the same source. The compact file keeps the authored materials and UVs; it
- * only carries fewer triangles and smaller textures.
+ * only carries fewer triangles and smaller textures. The hero, configurator
+ * and editorial thumbnails request the compact LOD on every viewport; the two
+ * scroll-driven stages use the full file on desktop.
  *
  * Nothing here touches materials. The only transform applied is a uniform
  * scale to the real-world length declared in config (the automobile file is

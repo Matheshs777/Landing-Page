@@ -63,15 +63,17 @@ gltf-transform optimize <input> <output> \
   colours and texture assignments are unchanged.
 - Palette merging, mesh joining and GPU instancing are disabled so the authored
   material split and silhouettes survive.
-- A compact LOD (`*-1024.glb`) is generated with a 40% triangle budget and a
-  1024 px texture cap, and is used only below the 820 px breakpoint.
+- A compact LOD (`*-v2-1024.glb`) is generated with a 40% triangle budget and a
+  1024 px texture cap. It is used for the hero, configurator, editorial
+  thumbnails and all viewports below the 820 px breakpoint; the full model is
+  reserved for the two scroll-driven stages.
 - Final served sizes: car 2.33 MB full / 2.02 MB compact; bike 2.05 MB full /
   1.32 MB compact.
 
 ## What the site does at runtime
 
 - Loads one GLB per vehicle through `useGLTF`, cached and cloned per viewer;
-  compact viewports select the `*-1024.glb` LOD instead.
+  compact viewports and non-stage viewers select the `*-1024.glb` LOD instead.
 - Centres each model on X/Z, drops its lowest point to the studio floor and
   scales it uniformly to its declared real-world length.
 - Colour, maps and surface values are as supplied. Texture maps are resized and
