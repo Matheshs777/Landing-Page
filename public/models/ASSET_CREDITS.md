@@ -15,7 +15,7 @@ Models installed: **26 November 2026**.
 - **Creator:** Dave Love (`Tyler_Dave`) — https://sketchfab.com/Tyler_Dave
 - **Source:** https://sketchfab.com/3d-models/2024-porsche-992-gt3-r-b76c9b2ae2d548c3869426eac4ab8a19
 - **Licence:** CC BY 4.0 — http://creativecommons.org/licenses/by/4.0/
-- **Original size:** 39,967,176 bytes (served: 3,432,780 bytes)
+- **Original size:** 39,967,176 bytes (served: 2,446,320 bytes)
 - **Content:** Race-prepared GT car with its original motorsport livery, sponsor
   decals and manufacturer badges intact.
 - **Normalisation:** Authored at roughly 1:96 scale. The viewer scales the whole
@@ -30,7 +30,7 @@ Models installed: **26 November 2026**.
 - **Creator:** Futurealiti — https://sketchfab.com/futurealiti
 - **Source:** https://sketchfab.com/3d-models/sports-bike-a80259b859c842d5824c25c61e0fc421
 - **Licence:** CC BY 4.0 — http://creativecommons.org/licenses/by/4.0/
-- **Original size:** 41,409,232 bytes (served: 3,101,208 bytes)
+- **Original size:** 41,409,232 bytes (served: 2,145,784 bytes)
 - **Content:** Fully faired production-derived superbike with its original paint
   and decals.
 - **Normalisation:** Authored in metres. Uniformly scaled to the 2,075 mm length
