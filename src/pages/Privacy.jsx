@@ -29,8 +29,8 @@ export function Privacy() {
         </li>
         <li>
           <strong>Optional analytics.</strong> Only if you press “Accept all” or enable
-          it under “Customize”. The placeholder analytics hook records an anonymous
-          page view in memory; it sends nothing to a third party in this build.
+          it under “Customize”. Vercel Analytics then records aggregated page views
+          for this site. This data is not used for advertising.
         </li>
         <li>
           <strong>Optional preferences.</strong> Only if you enable them. These would

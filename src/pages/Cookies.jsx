@@ -49,9 +49,9 @@ export function Cookies() {
 
       <h2>Analytics and preferences</h2>
       <p>
-        Both categories are off by default. In this build the analytics hook is a
-        placeholder that sends nothing off-device; it exists so the consent flow is
-        real rather than decorative.
+        Both categories are off by default. If analytics is enabled, Vercel Analytics
+        receives aggregated page-view data to help measure site usage. It does not use
+        advertising cookies or cross-site tracking.
       </p>
 
       <h2>Managing your choice</h2>

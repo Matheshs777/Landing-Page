@@ -29,7 +29,7 @@ function readStored() {
   }
 }
 
-/** Placeholder analytics bootstrap: only runs after explicit consent. */
+/** Optional analytics bootstrap: only runs after explicit consent. */
 function loadAnalytics() {
   if (typeof window === 'undefined') return
   window.__novarisAnalytics = true
