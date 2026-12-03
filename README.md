@@ -50,11 +50,11 @@ when it started.
 2. In Vercel, choose **Add New → Project** and import the repository.
 3. Keep the detected **Vite** preset. Build command `npm run build`; output
    directory `dist`.
-4. Before the first production deploy, replace `https://novaris.example/` in
-   `index.html` (canonical, `og:url`, `og:image`, `twitter:image`) and
-   `public/sitemap.xml` with the real deployment URL.
-5. Deploy, then replace the **Live demo** placeholder at the top of this README
-   with the production URL.
+4. The production URL is `https://novaris-works.vercel.app/`. If you deploy
+   under a different domain, update `index.html` (canonical, `og:url`,
+   `og:image`, `twitter:image`), `public/sitemap.xml`, `public/robots.txt` and
+   the **Live demo** link at the top of this README.
+5. Deploy.
 6. Check `/`, `/privacy`, `/cookies`, `/credits`, `/error` and a random unknown
    path. Each must load on first request and on refresh. `vercel.json` rewrites
    non-file routes to `/index.html` and caches `/assets/*` and `/models/*` for a
