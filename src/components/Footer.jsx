@@ -2,15 +2,24 @@ import { Link } from 'react-router-dom'
 import { BRAND } from '../config/brand'
 import { useConsent } from '../hooks/useConsent'
 import { BrandMark } from './ui/BrandMark'
+import { SocialIcon } from './ui/SocialIcon'
 
 const SOCIALS = [
-  { label: 'GitHub', href: 'https://github.com/Matheshs777' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mathesh-s-598ab7367' },
-  { label: 'Instagram', href: 'https://www.instagram.com/mathesh_x_7/' },
-  { label: 'Email', href: 'mailto:matheshs777@gmail.com' },
-  { label: 'WhatsApp', href: 'https://wa.me/916369669003' },
-  { label: 'Sketchfab', href: 'https://sketchfab.com/Mathesh_7' },
-  { label: 'X', href: 'https://x.com/Mathesh_Mech' },
+  { label: 'GitHub', icon: 'github', href: 'https://github.com/Matheshs777' },
+  {
+    label: 'LinkedIn',
+    icon: 'linkedin',
+    href: 'https://www.linkedin.com/in/mathesh-s-598ab7367',
+  },
+  {
+    label: 'Instagram',
+    icon: 'instagram',
+    href: 'https://www.instagram.com/mathesh_x_7/',
+  },
+  { label: 'Email', icon: 'email', href: `mailto:${BRAND.contact.email}` },
+  { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/916369669003' },
+  { label: 'Sketchfab', icon: 'sketchfab', href: 'https://sketchfab.com/Mathesh_7' },
+  { label: 'X', icon: 'x', href: 'https://x.com/Mathesh_Mech' },
 ]
 
 const EXPLORE = [
@@ -89,9 +98,10 @@ export function Footer() {
       </div>
 
       <div className="container footer__credit">
-        <p>
-          Designed by{' '}
+        <p className="footer__credit-line">
+          <span className="footer__credit-label">Designed by</span>
           <a
+            className="footer__credit-name"
             href="https://mathesh-mech.vercel.app/"
             target="_blank"
             rel="noreferrer noopener"
@@ -100,14 +110,17 @@ export function Footer() {
           </a>
         </p>
         <nav className="footer__socials" aria-label="Mathesh on social media">
-          {SOCIALS.map(({ label, href }) => (
+          {SOCIALS.map(({ label, href, icon }) => (
             <a
               key={label}
+              className="footer__social"
               href={href}
+              aria-label={label}
+              title={label}
               target={href.startsWith('mailto:') ? undefined : '_blank'}
               rel={href.startsWith('mailto:') ? undefined : 'noreferrer noopener'}
             >
-              {label}
+              <SocialIcon name={icon} />
             </a>
           ))}
         </nav>

@@ -45,15 +45,24 @@ for (const setup of [
   await new Promise((resolve) => setTimeout(resolve, 900))
   await footer.screenshot({ path: `qa-shots/footer-credit-${setup.name}${suffix}.png` })
 
+  await page.hover('.footer__social:nth-child(3)')
+  await new Promise((resolve) => setTimeout(resolve, 500))
+  await footer.screenshot({
+    path: `qa-shots/footer-credit-hover-${setup.name}${suffix}.png`,
+  })
+
   const info = await page.evaluate(() => {
     const credit = document.querySelector('.footer__credit')
+    const name = document.querySelector('.footer__credit-name')
     return {
       creditText: credit?.innerText.replace(/\s+/g, ' ').trim() ?? null,
+      nameSize: name ? getComputedStyle(name).fontSize : null,
       links: [...document.querySelectorAll('.footer__socials a')].map((link) => ({
-        label: link.textContent.trim(),
+        label: link.getAttribute('aria-label'),
         href: link.getAttribute('href'),
         target: link.getAttribute('target'),
         rel: link.getAttribute('rel'),
+        hasIcon: Boolean(link.querySelector('svg')),
       })),
       footerWidth: Math.round(credit?.getBoundingClientRect().width ?? 0),
       pageWidth: document.documentElement.scrollWidth,
