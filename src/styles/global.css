@@ -2138,8 +2138,8 @@ ol {
 }
 
 .footer__credit-label {
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2753,6 +2753,14 @@ ol {
 
   .viewer__hint {
     display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .footer__socials {
+    display: grid;
+    grid-template-columns: repeat(4, 36px);
+    gap: 8px;
   }
 }
 
