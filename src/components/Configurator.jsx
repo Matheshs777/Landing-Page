@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { BRAND } from '../config/brand'
 import { SectionHead } from './ui/SectionHead'
 import { Reveal } from './ui/Reveal'
 import { ViewPicker } from './ui/ViewPicker'
@@ -67,7 +68,7 @@ export function Configurator({
             </a>
             <a
               className="btn btn--ghost"
-              href={`mailto:studio@novaris.example?subject=${encodeURIComponent(
+              href={`mailto:${BRAND.contact.email}?subject=${encodeURIComponent(
                 `${vehicle.fullName} concept study`,
               )}`}
             >

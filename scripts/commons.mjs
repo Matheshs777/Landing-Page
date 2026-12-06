@@ -31,7 +31,7 @@ for (const q of queries) {
     iiurlwidth: '640',
   })
   try {
-    const res = await fetch(api, { headers: { 'User-Agent': 'NovarisDesignStudy/1.0 (contact: studio@novaris.example)' } })
+    const res = await fetch(api, { headers: { 'User-Agent': 'NovarisDesignStudy/1.0 (contact: matheshs777@gmail.com)' } })
     if (!res.ok) { console.log('FAIL', q, res.status); continue }
     const json = await res.json()
     for (const page of Object.values(json.query?.pages ?? {})) {

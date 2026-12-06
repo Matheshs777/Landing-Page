@@ -14,7 +14,7 @@ export const BRAND = {
     { id: 'brand', label: 'Brand', href: '#brand' },
   ],
   contact: {
-    email: 'studio@novaris.example',
+    email: 'matheshs777@gmail.com',
     location: 'Stuttgart, Germany',
   },
 }

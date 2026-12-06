@@ -3,6 +3,16 @@ import { BRAND } from '../config/brand'
 import { useConsent } from '../hooks/useConsent'
 import { BrandMark } from './ui/BrandMark'
 
+const SOCIALS = [
+  { label: 'GitHub', href: 'https://github.com/Matheshs777' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mathesh-s-598ab7367' },
+  { label: 'Instagram', href: 'https://www.instagram.com/mathesh_x_7/' },
+  { label: 'Email', href: 'mailto:matheshs777@gmail.com' },
+  { label: 'WhatsApp', href: 'https://wa.me/916369669003' },
+  { label: 'Sketchfab', href: 'https://sketchfab.com/Mathesh_7' },
+  { label: 'X', href: 'https://x.com/Mathesh_Mech' },
+]
+
 const EXPLORE = [
   { label: 'Automobile', to: '/#automobile' },
   { label: 'Superbike', to: '/#superbike' },
@@ -76,6 +86,31 @@ export function Footer() {
         <Link className="footer__top-link" to="/#home">
           Back to top <span aria-hidden="true">↑</span>
         </Link>
+      </div>
+
+      <div className="container footer__credit">
+        <p>
+          Designed by{' '}
+          <a
+            href="https://mathesh-mech.vercel.app/"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            Mathesh
+          </a>
+        </p>
+        <nav className="footer__socials" aria-label="Mathesh on social media">
+          {SOCIALS.map(({ label, href }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith('mailto:') ? undefined : '_blank'}
+              rel={href.startsWith('mailto:') ? undefined : 'noreferrer noopener'}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
   )

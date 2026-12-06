@@ -2120,6 +2120,36 @@ ol {
   color: var(--champagne);
 }
 
+.footer__credit {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.footer__credit a {
+  color: var(--silver);
+  transition: color 0.25s var(--ease);
+}
+
+.footer__credit a:hover {
+  color: var(--champagne);
+}
+
+.footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 16px;
+}
+
 /* ---------- render studio (dev capture) ---------- */
 
 .render-studio {
@@ -2569,6 +2599,16 @@ ol {
     gap: 18px;
   }
 
+  .footer__credit {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .footer__socials {
+    justify-content: flex-start;
+  }
+
   .menu__foot {
     flex-direction: column;
     gap: 6px;
@@ -2612,6 +2652,13 @@ ol {
 
   .footer__columns {
     grid-template-columns: 1fr;
+  }
+
+  .footer__socials {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: 8px 18px;
   }
 
   .viewer__hint {
