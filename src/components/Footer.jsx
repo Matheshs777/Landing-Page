@@ -5,21 +5,43 @@ import { BrandMark } from './ui/BrandMark'
 import { SocialIcon } from './ui/SocialIcon'
 
 const SOCIALS = [
-  { label: 'GitHub', icon: 'github', href: 'https://github.com/Matheshs777' },
+  {
+    label: 'GitHub',
+    icon: 'github',
+    href: 'https://github.com/Matheshs777',
+    accent: '#ffffff',
+  },
   {
     label: 'LinkedIn',
     icon: 'linkedin',
     href: 'https://www.linkedin.com/in/mathesh-s-598ab7367',
+    accent: '#0a66c2',
   },
   {
     label: 'Instagram',
     icon: 'instagram',
     href: 'https://www.instagram.com/mathesh_x_7/',
+    accent: '#e1306c',
   },
-  { label: 'Email', icon: 'email', href: `mailto:${BRAND.contact.email}` },
-  { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/916369669003' },
-  { label: 'Sketchfab', icon: 'sketchfab', href: 'https://sketchfab.com/Mathesh_7' },
-  { label: 'X', icon: 'x', href: 'https://x.com/Mathesh_Mech' },
+  {
+    label: 'Email',
+    icon: 'email',
+    href: `mailto:${BRAND.contact.email}`,
+    accent: '#ea4335',
+  },
+  {
+    label: 'WhatsApp',
+    icon: 'whatsapp',
+    href: 'https://wa.me/916369669003',
+    accent: '#25d366',
+  },
+  {
+    label: 'Sketchfab',
+    icon: 'sketchfab',
+    href: 'https://sketchfab.com/Mathesh_7',
+    accent: '#1caad9',
+  },
+  { label: 'X', icon: 'x', href: 'https://x.com/Mathesh_Mech', accent: '#ffffff' },
 ]
 
 const EXPLORE = [
@@ -110,13 +132,14 @@ export function Footer() {
           </a>
         </p>
         <nav className="footer__socials" aria-label="Mathesh on social media">
-          {SOCIALS.map(({ label, href, icon }) => (
+          {SOCIALS.map(({ label, href, icon, accent }) => (
             <a
               key={label}
               className="footer__social"
               href={href}
               aria-label={label}
-              title={label}
+              data-label={label}
+              style={{ '--brand': accent }}
               target={href.startsWith('mailto:') ? undefined : '_blank'}
               rel={href.startsWith('mailto:') ? undefined : 'noreferrer noopener'}
             >
